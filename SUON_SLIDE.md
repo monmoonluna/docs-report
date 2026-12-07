@@ -1,0 +1,472 @@
+# Sườn slide báo cáo IMRaD — Nhóm 14, Hệ thống thông minh
+
+**Nguồn số liệu:** `BaoCao_IMRaD_CLIP.md`. **Yêu cầu:** `yeucau.txt`. **Mẫu trình bày:** bìa và mục lục của bộ slide ConVIRT.
+
+**Thời lượng theo đề: slot 15 phút = 10 phút slide + 5 phút demo và Q&A.** **15 slide**: bìa, mục lục và 13 slide nội dung.
+
+| Người | Slide | Phần | Phút |
+|---|---|---|---|
+| **Nha** | 1–6 | Đặt vấn đề, ba mức tái lập, mức 1 | 3,50 |
+| **Toại** | 7–10 | MNIST và mức 3 (gồm thiết kế 2×2) | 3,25 |
+| **Nguyệt** | 11–15 | Hệ cải tiến và kết luận | 3,25 |
+| *Nguyệt* | *demo* | *Hai mô hình cạnh nhau + Q&A* | *5,00* |
+
+**Câu chuyển:** Nha → Toại cuối slide 6 (*"Hai mươi hai trên hai mươi lăm ô khớp. Ô không khớp và phần kiểm thuật toán là của Toại."*); Toại → Nguyệt cuối slide 10 (*"Trọng số tốt không miễn nhiễm. Cách bảo vệ nó là phần của Nguyệt."*).
+
+## Cách đọc file này
+
+Mỗi slide có ba phần, **không trộn lẫn**:
+
+- **Chữ trên slide** — đúng những gì khán giả đọc được. Chép thẳng vào PowerPoint, không sửa thành câu văn.
+- **Biểu đồ** — hình chính của slide: loại biểu đồ, trục, nhãn, chỗ tô đậm. Mỗi slide **một** hình.
+- **Lời nói** — những gì người trình bày nói thêm. Mọi câu kiểu "điểm cần nhấn", "nói trước rằng…" nằm ở đây, **không** lên slide.
+
+## Năm luật của bộ slide này
+
+1. **Không mô tả lại bài báo gốc.** Đề ghi rõ nhóm nào làm vậy "sẽ bị điểm rất thấp". Mỗi slide trả lời *nhóm đã làm gì, ra số bao nhiêu*. Cơ chế CLIP chỉ xuất hiện ở slide 8, đủ để hiểu bốn công tắc.
+2. **Biểu đồ trước, bảng sau.** Chỉ giữ bảng khi nó hơn hẳn biểu đồ (bảng bốn công tắc ở slide 8, ma trận 2×2 ở slide 10). Bảng trên slide **tối đa 4 dòng**; bảng dài để slide dự phòng.
+3. **Mỗi so sánh với bài báo phải thấy được cả ba: số của nhóm, số của bài báo, chênh.** Trên biểu đồ thì là hai ký hiệu và khoảng cách giữa chúng.
+4. **Tối đa 6 dòng chữ một slide**, mỗi dòng ngắn. Số quan trọng để **cỡ lớn**, không nhét vào câu.
+5. **Mỗi con số ghi kèm mô hình, tập và thước đo.** Không đặt AUC cạnh top-1 mà không nói rõ; không đặt 63,32 của ViT-B/32 cạnh 76,2 của ViT-L/14@336px.
+
+## Hình: 15 hình, đã vẽ đủ
+
+| Slide | Hình | Tình trạng |
+|---|---|---|
+| 3 · 4 · 12 | `fig1_quy_trinh_tai_lap_clip` · `fig19_kiem_chung` · `fig33_pipeline_he_chon` | có sẵn |
+| 5 · 6 · 9 · 13 · 14 · 15 | `fig11_muc1_so_paper` · `fig35_tai_lap_so_paper` · `fig14_muc3_ketqua` · `fig31_danh_doi_clip` · `fig34_vi_sao_tung_thanh_phan` · `fig32_he_chon_so_clip_goc` | có sẵn |
+| **7** | `fig36_mnist_bien_the` — cột 10 cách đo MNIST + vạch 88,3 | **vẽ 7/12** |
+| **10** | `fig37_matran_2x2` — ma trận 2×2 tô màu theo điểm | **vẽ 7/12** |
+| **11** | `fig38_vi_sao_cai_tien` — hai hạn chế kéo ngược nhau | **vẽ 7/12** |
+| **8** | `fig39_pipeline_clip` — pipeline CLIP + bốn công tắc | **vẽ 7/12** |
+
+Bốn hình cuối vẽ bằng `figures/make_figures.py` (`fig36_mnist_bien_the()`, `fig37_matran_2x2()`, `fig38_vi_sao_cai_tien()`, `fig39_pipeline_clip()`), cùng phông và cùng bảng màu với các hình kia; số đọc thẳng từ `clip_repro/results/mnist_diag.jsonl`, `convirt_repro/results/iu_exp_rsna1.jsonl` và `convirt_repro/results/wiseft_seeds_clipft_b16.md`. Riêng `fig39_pipeline_clip` là sơ đồ, không có số đo.
+
+`fig23_tuong_phan_clip` (ma trận N×N và loss đối xứng) **chuyển xuống slide dự phòng D11** — mở khi bị hỏi kỹ về loss, vì slide 8 nay đã có pipeline đầy đủ.
+
+---
+
+# PHẦN 1 — NHA: đặt vấn đề và mức 1 (slide 1–6)
+
+## Slide 1. Bìa · Nha · 0,30 phút
+
+**Theo đúng mẫu bìa ConVIRT của nhóm:** tên bài báo tiếng Anh cỡ lớn ở giữa, dòng tác giả + arXiv nhỏ bên dưới có gạch ngang trên dưới, danh sách thành viên ở góc dưới, một ảnh bên phải.
+
+**Chữ trên slide:**
+
+> *Learning Transferable Visual Models From Natural Language Supervision*
+>
+> Radford, Kim, Hallacy, Ramesh, Goh, Agarwal và cộng sự (OpenAI), arXiv 2103.00020 (02/2021).
+>
+> **Tái lập CLIP ở quy mô tài nguyên hạn chế** — đánh giá lại trọng số công bố, kiểm chứng các giản lược so với ConVIRT, và một hệ tinh chỉnh giữ được năng lực gốc
+
+**Thành viên nhóm 14**
+
+| Họ tên | MSSV |
+|---|---|
+| Huỳnh Thuý Minh Nguyệt | — |
+| Nguyễn Thị Quỳnh Nha | — |
+| Trần Công Toại | — |
+
+Dòng cuối, chữ nhỏ: **link GitHub** của repo nộp bài.
+
+**Ảnh:** bìa ConVIRT dùng một ảnh X-quang. Bìa này dùng **một ảnh X-quang đặt cạnh một ảnh thường** (lấy từ `fig28_mau_du_lieu`) — vì luận điểm của báo cáo là một mô hình làm được cả hai. Ảnh thật nên chỉ dán vào slide, **không commit** (`.gitignore` đang chặn).
+
+> **Lời nói (~18 giây):** "Em chào thầy và các bạn. Nhóm mười bốn báo cáo bài CLIP của OpenAI, năm hai nghìn không trăm hai mươi mốt — bài này chính là bài tự nhận mình là bản giản lược của ConVIRT mà nhóm đã trình bày buổi trước. Đề tài của nhóm là tái lập CLIP ở quy mô tài nguyên hạn chế. Nhóm gồm ba thành viên, mã nguồn ở đường dẫn GitHub cuối slide."
+
+---
+
+## Slide 2. Table of Contents · Nha · 0,25 phút
+
+**Theo đúng mẫu mục lục ConVIRT:** tiêu đề **Table of Contents** cỡ lớn bên phải, các mục đánh số **01, 02, 03…** xếp **hai cột**, mỗi mục một cụm chữ **nghiêng** ngắn, có gạch đứt dưới mỗi dòng.
+
+**Chữ trên slide — cột trái:**
+
+| | |
+|---|---|
+| **01** | *Ba rào cản và ba mức tái lập* |
+| **02** | *Kiểm chứng cài đặt trước khi tin số* |
+| **03** | *Mức 1: trọng số công bố so với bài báo* |
+| **04** | *MNIST: một ô không khớp* |
+
+**Chữ trên slide — cột phải:**
+
+| | |
+|---|---|
+| **05** | *Mức 3: bốn công tắc trên 3.426 cặp* |
+| **06** | *Thiết kế 2×2: kiến trúc hay công thức?* |
+| **07** | *Hệ cải tiến của nhóm* |
+| **08** | *Kết luận, hạn chế và demo* |
+
+Tám mục chính là **ba câu hỏi nghiên cứu**: **CH1** là 01–03 (Nha), **CH2** là 04–06 (Toại), **CH3** là 07–08 (Nguyệt). Nếu muốn, ghi tên người bằng chữ nhỏ cuối mỗi dòng; bỏ đi thì giống bản ConVIRT hoàn toàn.
+
+**Biểu đồ:** không có — giữ nền và kiểu gạch đứt y hệt slide mục lục của bản ConVIRT.
+
+> **Lời nói (~15 giây):** "Báo cáo gồm tám mục, đi theo ba câu hỏi. Ba mục đầu trả lời câu một: trọng số đã công bố có cho đúng số của bài báo không — phần em. Ba mục tiếp theo trả lời câu hai: những chỗ CLIP giản lược có còn ổn khi không còn bốn trăm triệu cặp — phần Toại. Hai mục cuối là câu ba: từ những hạn chế lộ ra, nhóm cải tiến được gì — phần Nguyệt, kèm demo cuối buổi."
+
+---
+
+## Slide 3. Ba rào cản, nên nhóm đổi câu hỏi · Nha · 0,90 phút
+
+**Chữ trên slide:**
+
+> ### Bài báo này không tái lập được theo cách thông thường
+>
+> - **WIT 400 triệu cặp** — không công bố
+> - **`openai/CLIP`** — chỉ có mã suy luận, không có mã huấn luyện
+> - **592 V100 × 18 ngày** — nhóm có 1 CPU + 1 GPU cá nhân
+>
+> ### → Tách thành ba mức
+>
+> | | | |
+> |---|---|---|
+> | **Mức 1** — đánh giá lại trọng số chính thức | CH1 | ✅ 9/9 mô hình |
+> | **Mức 2** — huấn luyện CLIP thu nhỏ | — | ❌ cố ý bỏ |
+> | **Mức 3** — biến giản lược thành công tắc | CH2 | ✅ 17 mô hình |
+>
+> *Bỏ mức 2: ResNet-50 trên 15 triệu ảnh YFCC chỉ đạt **31,3%** — con số thấp không phân biệt được "phương pháp sai" với "dữ liệu chưa đủ".*
+
+**Biểu đồ:** `fig1_quy_trinh_tai_lap_clip`
+
+![fig1_quy_trinh_tai_lap_clip](figures/fig1_quy_trinh_tai_lap_clip.png) — ba mức tái lập; ô mức 2 để mờ và gạch chéo cho thấy đã bỏ có chủ ý.
+
+> **Lời nói (~54 giây):** "Xin nói ngay điều kiện: bài báo này không tái lập được theo cách thông thường. Tập dữ liệu bốn trăm triệu cặp không được công bố. Kho mã của OpenAI chỉ có phần suy luận, không có mã huấn luyện. Và chi phí gốc là năm trăm chín mươi hai GPU trong mười tám ngày, còn nhóm có một CPU và một GPU cá nhân. Nhóm coi đây là tiền đề của đề tài chứ không phải lý do dừng, nên đổi câu hỏi thành: phần nào kiểm được bằng tài nguyên thật. Mức một kiểm kết quả đã công bố, chạy đủ chín trên chín mô hình. Mức ba kiểm thuật toán, mười bảy mô hình. Mức hai nhóm cố ý không làm, và đây là quyết định phương pháp chứ không phải thiếu máy: chính bài báo cho thấy ResNet-50 trên mười lăm triệu ảnh chỉ được ba mươi mốt phần trăm, mà một con số thấp như vậy không phân biệt được phương pháp sai với dữ liệu chưa đủ."
+
+---
+
+## Slide 4. Kiểm chứng cài đặt trước khi tin số · Nha · 0,70 phút
+
+**Chữ trên slide:**
+
+> ### Nhóm viết lại quy trình đánh giá, nên phải tự kiểm bốn lớp
+>
+> - So embedding với thư viện — lệch **< 10⁻⁵**
+> - Lỗi `transformers` 5.x — phải lấy đúng trường `pooler_output`
+> - Ghép nhãn **theo tên**, không theo vị trí — bắt 3 lỗi dữ liệu
+> - Chạy thử 512 ảnh trước khi chạy 50.000
+>
+> **Oxford Pets: ghép theo vị trí chỉ đúng 4/37 lớp**
+>
+> **QuickGELU: chạy lại đúng cấu hình đổi 8,4 điểm — số ô khớp từ 16/30 lên 22/30**
+
+**Biểu đồ:** `fig19_kiem_chung`
+
+![fig19_kiem_chung](figures/fig19_kiem_chung.png) — bốn lớp kiểm chứng xếp chồng; dưới mỗi lớp ghi lỗi mà nó bắt được.
+
+> **Lời nói (~42 giây):** "Nhóm không dùng mã đánh giá có sẵn mà cài lại từ mô tả của bài báo, nếu không thì việc khớp số chẳng nói lên điều gì. Nhưng khớp số chỉ có giá trị nếu loại được khả năng khớp nhờ may, nên có bốn lớp tự kiểm: so embedding tự tính với thư viện, kiểm đúng trường dữ liệu mà thư viện trả về, ghép nhãn theo tên chứ không theo vị trí, và chạy thử vài trăm ảnh trước khi chạy hết. Điểm đáng nói là ba trong bốn lỗi tìm được không ném ra lỗi nào, chúng chỉ làm con số sai đi. Riêng việc dùng sai hàm kích hoạt đã đổi kết quả tám phẩy bốn điểm và nâng số ô khớp bài báo từ mười sáu lên hai mươi hai trên ba mươi."
+
+---
+
+## Slide 5. 22 trên 25 ô lệch không quá 1 điểm · Nha · 0,75 phút
+
+**Chữ trên slide:**
+
+> # 22/25 ô lệch ≤ 1 điểm
+>
+> | Thử nghiệm | Nhóm | Bài báo |
+> |---|---|---|
+> | Zero-shot ImageNet val, B/32 | **63,32** | 63,2 |
+> | Linear probe CIFAR-100, B/32 | 80,53 | 80,5 |
+> | Độ bền ImageNet-R, L/14@336px | **89,0** | 88,9 |
+> | Truy hồi Flickr30k văn bản R@1 | 87,6 | 88,0 |
+>
+> **Prompt: 58,97 → 62,04 → 63,32 = +4,4 điểm**
+> *(tên lớp trần → 1 mẫu câu → 80 mẫu câu)*
+
+**Biểu đồ:** `fig11_muc1_so_paper`
+
+![fig11_muc1_so_paper](figures/fig11_muc1_so_paper.png) — mỗi tập một dòng, **chấm đặc = nhóm, vòng rỗng = bài báo**, khoảng cách giữa hai ký hiệu chính là chênh; thêm **hai vạch dọc ±1 điểm** để thấy 22 ô nằm trong vạch. Góc dưới chèn biểu đồ ba cột nhỏ cho chặng tăng nhờ prompt.
+
+> **Lời nói (~45 giây):** "Kết quả mức một: hai mươi hai trên hai mươi lăm ô lệch không quá một điểm — trên hình là các ô nằm gọn trong hai vạch dọc. Zero-shot ImageNet trên năm mươi nghìn ảnh, nhóm được sáu mươi ba phẩy ba hai, bài báo báo sáu mươi ba phẩy hai. Linear probe CIFAR một trăm khớp tới chữ số thập phân. Độ bền và truy hồi với mô hình lớn cũng đúng số. Ba cột nhỏ góc dưới là chặng tăng nhờ cách viết câu nhắc: tên lớp trần năm mươi tám phẩy chín bảy, thêm một mẫu câu lên sáu mươi hai, gộp tám mươi mẫu câu lên sáu mươi ba phẩy ba hai — đúng mức gần năm phần trăm mà bài báo mô tả."
+
+---
+
+## Slide 6. Mệnh đề mạnh nhất của bài báo tái lập sạch · Nha · 0,60 phút
+
+**Chữ trên slide:**
+
+> ### Độ bền trước dịch chuyển phân phối — ViT-L/14@336px
+>
+> | | ImageNet | ImageNet-R | Sketch | ImageNet-A |
+> |---|---|---|---|---|
+> | **CLIP (nhóm)** | 76,2 | **89,0** | **61,0** | **77,5** |
+> | ResNet-101 có giám sát | 76,2 | 37,7 | 25,2 | 2,7 |
+>
+> **Cùng điểm ImageNet — giữ 117% / 80% / 102% so với 49% / 33% / 4%**
+>
+> *Không chạy được probe ImageNet (cần 140 GB, ổ còn 44 GB); kiểm bằng mốc ResNet-50 trên 6 tập — từng hiệu số khớp bài báo trong 1 điểm.*
+
+**Biểu đồ:** biểu đồ **cột ghép**, bốn nhóm (ImageNet · ImageNet-R · Sketch · ImageNet-A), mỗi nhóm hai cột: CLIP và ResNet-101. Cặp cột đầu bằng nhau, ba cặp sau doãng rộng dần — hình tự kể câu chuyện, không cần chữ. Dùng lại `fig35_tai_lap_so_paper` nếu bản đó đã vẽ đúng bốn nhóm này.
+
+> **Lời nói (~36 giây):** "Mệnh đề mạnh nhất của bài báo là độ bền khi ảnh đổi kiểu, và nó tái lập sạch. Nhìn hình: cặp cột đầu tiên bằng nhau, cùng bảy mươi sáu phẩy hai trên ImageNet. Nhưng sang tranh vẽ, tranh phác và ảnh khó thì ResNet-101 rơi xuống ba mươi bảy, hai mươi lăm, và hai phẩy bảy, còn CLIP vẫn tám mươi chín, sáu mươi mốt, bảy mươi bảy. Nhóm không chạy được linear probe ImageNet vì thiếu dung lượng, nhưng kiểm được phần cốt lõi bằng mốc ResNet-50 trên sáu tập. Hai mươi hai trên hai mươi lăm ô khớp. Ô không khớp và phần kiểm thuật toán là của Toại."
+
+---
+
+# PHẦN 2 — TOẠI: MNIST và mức 3 (slide 7–10)
+
+## Slide 7. Một ô không khớp, truy được không nằm ở phía nhóm · Toại · 0,75 phút
+
+**Chữ trên slide:**
+
+> ### MNIST thấp hơn bài báo ở 9/9 mô hình, từ 3,7 đến 26,2 điểm
+>
+> # ViT-L/14@336px: nhóm 79,1 — bài báo 88,3
+>
+> Đã loại trừ năm nguyên nhân:
+>
+> - 3 cách tiền xử lý → **cùng một số**
+> - fp16 79,2 · bilinear 78,2 · nearest 70,8
+> - đổi bộ mẫu câu → tụt còn 63,5
+> - **OpenCLIP, cùng trọng số → 79,2**
+>
+> **88,3 không dùng lại được bằng trọng số đã công bố**
+
+**Biểu đồ — `fig36_mnist_bien_the`:** cột ngang, 10 cách đo của Phụ lục B (79,13 · 79,17 · 79,21 · 79,34 · 78,20 · 70,77 · 77,11 · 70,28 · 63,50), thêm **một cột khác màu cho OpenCLIP 79,2** và **một vạch đứt đỏ ở 88,3** kẻ ngang toàn hình. Không cột nào chạm vạch — đó là toàn bộ thông điệp của slide.
+
+> **Lời nói (~45 giây):** "Ô không khớp là MNIST, và nhóm truy nó tới cùng. Thấp hơn bài báo ở cả chín trên chín mô hình, với mô hình lớn nhất là bảy mươi chín phẩy một so với tám mươi tám phẩy ba. Vạch đứt đỏ trên hình là con số của bài báo, còn các cột là mười cách đo nhóm đã thử: ba cách tiền xử lý cho cùng một số, nửa độ chính xác không đổi, hai cách phóng ảnh khác đều kém hơn, đổi bộ mẫu câu thì tụt còn sáu mươi ba. Không cột nào chạm tới vạch đỏ. Cột màu khác là bảng độc lập của OpenCLIP trên cùng trọng số, cũng bảy mươi chín phẩy hai. Nhóm không nói bài báo sai, nhưng với người chỉ có trọng số công khai thì tám mươi tám phẩy ba là con số không dùng lại được."
+
+---
+
+## Slide 8. Bốn chỗ giản lược thành bốn công tắc · Toại · 0,75 phút
+
+**Chữ trên slide:**
+
+> ### Mức 3 không so bằng lời — nó bật tắt từng thành phần trên cùng một tập
+>
+> | | ConVIRT | CLIP |
+> |---|---|---|
+> | Phép chiếu | phi tuyến | **tuyến tính** |
+> | Nhiệt độ τ | cố định 0,1 | **học được** |
+> | Trọng số λ | 0,75 | **0,5** |
+> | Khởi tạo + tăng cường | có sẵn, nhiều phép | **từ đầu, chỉ cắt vuông** |
+>
+> **IU X-ray 3.426 cặp — nhỏ hơn WIT 117.000 lần**
+> **batch 32 · 30 epoch · mọi ô như nhau · mức ngẫu nhiên: AUC 50, P@10 12,5**
+
+**Biểu đồ:** `fig39_pipeline_clip`
+
+![fig39_pipeline_clip](figures/fig39_pipeline_clip.png) — **pipeline thuật toán CLIP**, hai tầng. Tầng A (huấn luyện): N ảnh → encoder ảnh và N câu → encoder văn bản → chiếu tuyến tính + chuẩn hoá L2 → ma trận N×N (đường chéo là cặp đúng) → loss hai chiều. Tầng B (chấm zero-shot): tên lớp → mẫu câu → encoder văn bản ra K vector câu, ảnh cần đoán → encoder ảnh ra 1 vector, so cosine → lớp điểm cao nhất. **Bốn công tắc ①②③④ đánh dấu ngay trên sơ đồ** đúng chỗ chúng nằm: phép chiếu, nhiệt độ τ, trọng số λ, khởi tạo + tăng cường. Hai công thức đặt nhỏ dưới sơ đồ:
+
+$$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVert\mathbf{u}_j\rVert}\cdot\frac{1}{\tau} \qquad \mathcal{L} = \lambda\,\mathcal{L}^{(v\to u)} + (1-\lambda)\,\mathcal{L}^{(u\to v)}$$
+
+> **Lời nói (~45 giây):** "Câu hỏi hai: những thứ CLIP bỏ có thật sự thừa không? Nhóm không trả lời bằng lời mà biến từng chỗ giản lược thành một công tắc trong mã của mình, rồi bật tắt trên cùng một tập. Trên sơ đồ, bốn công tắc nằm ở bốn chỗ: phép chiếu phi tuyến thành tuyến tính, nhiệt độ cố định thành học được, trọng số hai chiều từ không bảy mươi lăm về một nửa, và bỏ khởi tạo sẵn cùng gần hết tăng cường ảnh. Dữ liệu là ba nghìn bốn trăm hai mươi sáu cặp ảnh X-quang và báo cáo, nhỏ hơn tập gốc của CLIP khoảng một trăm mười bảy nghìn lần. Mọi ô giữ nguyên batch và số epoch nên so trực tiếp được với nhau."
+
+---
+
+## Slide 9. Mất quy mô thì từng chỗ giản lược đều phải trả giá · Toại · 0,75 phút
+
+**Chữ trên slide:**
+
+> ### Trên 3.426 cặp IU X-ray
+>
+> | | RSNA 1% | Văn bản→ảnh | ZS RSNA |
+> |---|---|---|---|
+> | ConVIRT mặc định | 82,4 ± 0,1 | 20,3 | 82,1 |
+> | Gộp thay đổi, **giữ** khởi tạo sẵn | 71,2 ± **16,2** | 24,5 | 73,4 |
+> | Kiểu CLIP + **từ đầu** | 61,1 | **12,5** | 55,8 |
+>
+> **Truy hồi rơi đúng về mức ngẫu nhiên 12,5 — mô hình không học được gì**
+> **Độ lệch chuẩn 0,1 → 16,2: đặc trưng trở nên khó huấn luyện**
+>
+> *Chiều ngược lại: CLIP gốc với 400 triệu cặp web chỉ được zero-shot RSNA 35,1 — dưới mức ngẫu nhiên.*
+
+**Biểu đồ:** `fig14_muc3_ketqua`
+
+![fig14_muc3_ketqua](figures/fig14_muc3_ketqua.png) — cột theo từng thiết lập, **vạch ngang đứt ở mức ngẫu nhiên** (50 cho AUC, 12,5 cho P@10) và **thanh sai số** cho độ lệch chuẩn. Cột cuối chạm vạch ngẫu nhiên; cột giữa có thanh sai số dài gấp trăm lần cột đầu — hai chi tiết này là nội dung chính.
+
+> **Lời nói (~45 giây):** "Kết quả: khi lấy đi bốn trăm triệu cặp, từng chỗ giản lược đều phải trả giá. Cột đầu là ConVIRT mặc định. Cột giữa là gộp mọi thay đổi kiểu CLIP nhưng vẫn giữ trọng số khởi tạo sẵn: không sụp, nhưng nhìn thanh sai số thì thấy độ lệch chuẩn nhảy từ không phẩy một lên mười sáu phẩy hai, nghĩa là đặc trưng trở nên khó huấn luyện. Cột cuối là đúng công thức CLIP, huấn luyện từ đầu: chạm đúng vạch đứt, tức mức đoán ngẫu nhiên, mô hình không học được gì. Và chiều ngược lại cũng đáng nói: chính CLIP gốc với bốn trăm triệu cặp ảnh web chỉ được ba mươi lăm trên X-quang, dưới mức ngẫu nhiên. Quy mô web không thay được dữ liệu đúng miền."
+
+---
+
+## Slide 10. Thiết kế 2×2: lỗi ở công thức, không ở kiến trúc · Toại · 1,00 phút
+
+**Chữ trên slide:**
+
+> ### Thí nghiệm không có trong cả CLIP lẫn ConVIRT — dự đoán ghi trước khi chấm
+>
+> **RSNA 1%, huấn luyện từ đầu:**
+>
+> | | công thức ConVIRT | công thức CLIP |
+> |---|---|---|
+> | **backbone ConVIRT** | 61,7 ± 7,2 | 61,1 ± 5,5 |
+> | **backbone CLIP** | 60,2 ± 13,2 | **49,9 ± 3,9** |
+>
+> - Đổi **kiến trúc**: −1,5 điểm — nhỏ hơn chính độ lệch chuẩn
+> - Đổi **công thức** trên backbone CLIP: −10,3 → **ViT đói dữ liệu hơn ResNet**
+> - Ô **+ trọng số OpenAI: 46,7 — thấp nhất bảng**, zero-shot 34,7 *(dự đoán của nhóm sai)*
+
+**Biểu đồ — `fig37_matran_2x2`:** ma trận 2×2 tô màu theo điểm (xanh cao → đỏ thấp), bốn ô ghi số cỡ lớn, **ô dưới-phải đỏ đậm nhất**. Bên cạnh chèn nhỏ `fig10_loss_muc3` của ô trọng số OpenAI: đáy **3,3578 ở epoch 7** rồi phình lên **4,1017** ở epoch 30, có vạch mức ngẫu nhiên log 32 = 3,466.
+
+> **Lời nói (~57 giây):** "Kết luận vừa rồi chỉ đúng với backbone của ConVIRT, nên nhóm bổ sung ô còn thiếu: chạy đúng kiến trúc CLIP trên cùng ba nghìn bốn trăm cặp, thành thiết kế hai nhân hai. Thí nghiệm này không có trong cả hai bài báo, và dự đoán được ghi trước khi chấm. Đọc theo hàng: đổi kiến trúc gần như không đổi gì, chênh còn nhỏ hơn độ lệch chuẩn. Đọc theo cột: đổi công thức thì tụt, và trên backbone CLIP tụt nặng hơn hẳn — ô đỏ dưới bên phải — nghĩa là ViT đói dữ liệu hơn ResNet, điều không có trong cả hai bài báo. Còn ô cuối, nạp trọng số OpenAI, thì dự đoán của nhóm sai: nó thấp nhất bảng, zero-shot ba mươi bốn, dưới mức đoán ngẫu nhiên. Hình loss bên cạnh cho biết vì sao: tốt nhất ở epoch bảy rồi phình lên tới cuối. Lịch ba mươi epoch trên dữ liệu nhỏ phá phần căn chỉnh sẵn có nhanh hơn là học được cái mới. Trọng số tốt không miễn nhiễm. Cách bảo vệ nó là phần của Nguyệt."
+
+---
+
+# PHẦN 3 — NGUYỆT: hệ cải tiến và kết luận (slide 11–15)
+
+## Slide 11. Vì sao nhóm đi làm cải tiến · Nguyệt · 0,75 phút
+
+**Chữ trên slide:**
+
+> ### Hai hạn chế lộ ra khi tái lập — và chúng kéo ngược nhau
+>
+> # CLIP gốc đọc X-quang: 40,3 — **dưới** mức ngẫu nhiên 50
+>
+> # **Tinh chỉnh** thẳng: ảnh thường **84,9 → 24,0** (còn 28%)
+>
+> *Tinh chỉnh = lấy mô hình CLIP đã huấn luyện xong, cho học tiếp trên ảnh X-quang. Nó học miền mới bằng cách **ghi đè** lên cái đã biết — nên được cái này thì mất cái kia.*
+>
+> ### Vậy CLIP gốc thấp thế, nó hơn ConVIRT ở chỗ nào?
+>
+> | CLIP mua được gì bằng 400 triệu cặp web | Số của nhóm đo |
+> |---|---|
+> | **Một** mô hình chấm **mọi tập chỉ bằng đổi câu**, không cần một nhãn nào | zero-shot ImageNet **63,3** (ViT-B/32) — đúng bằng bài báo |
+> | **Bền** khi đổi phân phối ảnh | ImageNet-A **77,5** (nhóm đo, ViT-L/14@336px) so với **2,7** của ResNet-101 có giám sát (số bài báo) |
+> | Khác biệt nằm ở **dữ liệu**, không ở kiến trúc | ConVIRT cùng kiểu hai encoder nhưng học trên X-quang → bản nhóm huấn luyện: ảnh thường ***không làm được***. Slide 10: đổi kiến trúc chỉ **−1,5 điểm** |
+>
+> **Câu hỏi 3: thêm miền X-quang mà KHÔNG mất cái phổ quát — được không?**
+
+**Bố cục slide:** chia đôi — **nửa trên là hình**, nửa dưới là bảng “CLIP mua được gì bằng 400 triệu cặp web”. Đây là slide duy nhất vượt luật 4 (tối đa 6 dòng), vì bảng ba dòng trả lời một câu hỏi chắc chắn sẽ bật ra trong đầu người nghe khi họ thấy 40,3.
+
+**Biểu đồ:** `fig38_vi_sao_cai_tien`
+
+![fig38_vi_sao_cai_tien](figures/fig38_vi_sao_cai_tien.png) — hai bảng cạnh nhau, **không dùng mũi tên**: chênh lệch đọc bằng nhãn chữ và vạch mốc xám đặt ngang mức trước khi tinh chỉnh. Bảng trái: hai cột zero-shot của CLIP gốc nằm **dưới** vạch đứt đỏ “đoán ngẫu nhiên 50”. Bảng phải: hai cặp cột xám/màu — X-quang **lên** 40,3 → 80,3 (cột xanh), ảnh thường **tụt** 84,9 → 24,0 (cột đỏ). **Trên hình chỉ có giá trị thật của từng cột** — không số chênh, không phần trăm, không mũi tên; những thứ đó để người nói đọc ra, slide chỉ cần cho thấy hai chiều ngược nhau.
+
+> **Lời nói (~45 giây):** "Phần của em bắt đầu từ hai hạn chế vừa lộ ra. CLIP gốc chấm ảnh X-quang được bốn mươi phẩy ba, nằm dưới mức đoán ngẫu nhiên là năm mươi — tức nó xếp hạng ngược. Cách chữa hiển nhiên là tinh chỉnh, và X-quang lên tám mươi phẩy ba thật, nhưng ảnh thường tụt từ tám mươi tư phẩy chín xuống hai mươi tư, vì học tiếp là ghi đè lên cái đã biết. Xin nói rõ một điều kẻo hiểu nhầm: CLIP không hơn ConVIRT ở kiến trúc. Kiến trúc hai bên gần như nhau, và slide mười của Toại cho thấy đổi kiến trúc chỉ mất một phẩy năm điểm. Khác biệt nằm ở dữ liệu: ConVIRT học trên X-quang nên bản nhóm huấn luyện không làm được ảnh thường, còn CLIP học bốn trăm triệu cặp web nên một mô hình chấm được mọi tập chỉ bằng đổi câu, và bền hơn hẳn khi đổi phân phối. Nên câu hỏi ba là: thêm X-quang mà không mất cái phổ quát, được không?"
+
+---
+
+## Slide 12. Cải tiến: ba loss trong một lượt huấn luyện · Nguyệt · 0,65 phút
+
+**Chữ trên slide:**
+
+> ### Giữ nguyên công thức CLIP, thêm hai loss để **neo** mô hình lại
+>
+> $$\mathcal{L}_{\text{tổng}} = \mathcal{L}^{\text{X-quang}}_{\text{CLIP}} + 100\cdot\mathcal{L}_{\text{distill}} + 1\cdot\mathcal{L}^{\text{web}}_{\text{CLIP}}$$
+>
+> | Thành phần | Chữa hạn chế nào |
+> |---|---|
+> | tương phản X-quang–báo cáo + 5,5 nghìn ROCOv2 | dạy đọc X-quang |
+> | **chưng cất ×100 vào CLIP gốc đóng băng** | **chống quên ảnh thường** |
+> | tương phản ảnh web–câu web | chống quên ảnh thường |
+>
+> **ViT-B/16 · 12 epoch *(không phải 30)* · 3 seed · không mượn thành phần nào của ConVIRT**
+
+**Biểu đồ:** `fig33_pipeline_he_chon`
+
+![fig33_pipeline_he_chon](figures/fig33_pipeline_he_chon.png) — pipeline một lượt huấn luyện, đọc từ trái sang: ba nguồn đầu vào (IU X-ray + ROCOv2 · cặp ảnh–câu web · **CLIP gốc đóng băng** ở hộp nét đứt xám) → hộp CLIP ViT-B/16 chạy **ba loss cùng lúc** → **một** bộ trọng số → chấm zero-shot bằng bộ câu `ensemble` 8 + 12. Mỗi mũi tên đánh số ①②③ đúng theo ba số hạng của công thức.
+
+> **Lời nói (~39 giây):** "Cải tiến của nhóm nằm ở đây, và nó không đổi kiến trúc CLIP một chữ nào — chỉ đổi cái mô hình bị kéo bởi những lực nào trong lúc học. Theo sơ đồ: mũi tên một là ảnh X-quang và báo cáo IU, cộng năm nghìn rưỡi ảnh ROCOv2 cho đủ dữ liệu đúng miền, đây là phần dạy nó đọc X-quang. Mũi tên hai là chưng cất: nhóm giữ một bản CLIP gốc đóng băng làm thầy, bắt mô hình đang học phải bám theo ma trận độ giống của thầy, nhân trọng số một trăm — đây là cái neo chống quên. Mũi tên ba là trộn thêm cặp ảnh web và câu web ngay trong lúc học. Ba loss chạy đồng thời mỗi bước, ra một bộ trọng số duy nhất. Thêm hai chi tiết: mười hai epoch chứ không phải ba mươi, đúng bài học của ô đối chứng slide mười; và bộ câu zero-shot chọn trên tập kiểm định, không chạm test."
+
+---
+
+## Slide 13. +44,0 điểm X-quang mà chỉ hụt 0,5 điểm ảnh thường · Nguyệt · 0,60 phút
+
+**Chữ trên slide:**
+
+> # +44,0 điểm · giữ 99,4% · 1 mô hình
+>
+> | | CLIP B/16 gốc | Hệ được chọn | *ConVIRT* |
+> |---|---|---|---|
+> | Zero-shot RSNA | 40,3 | **84,3 ± 0,3** | *78,9* |
+> | Zero-shot CheXpert | 42,8 | **79,8 ± 1,7** | *79,5* |
+> | Văn bản→ảnh P@10 | 16,0 | **33,1 ± 3,0** | *20,8* |
+> | **TB 4 tập ảnh thường** | **84,9** | **84,4 ± 0,2** | *không làm được* |
+>
+> *ConVIRT ở đây là ConVIRT chạy trên cùng IU X-ray, không phải số công bố.*
+
+**Biểu đồ:** `fig31_danh_doi_clip`
+
+![fig31_danh_doi_clip](figures/fig31_danh_doi_clip.png) — **trục ngang: năng lực ảnh thường; trục dọc: zero-shot X-quang**. CLIP gốc ở góc dưới-phải (giỏi ảnh thường, dở X-quang), ConVIRT ở góc trên-trái, **hệ được chọn ở góc trên-phải**. Một hình nói hết cả bảng: trước nay phải chọn một trong hai, giờ được cả hai.
+
+> **Lời nói (~36 giây):** "Đây là kết quả, và hình này nói hết. Trục ngang là năng lực ảnh thường, trục dọc là zero-shot X-quang. CLIP gốc nằm góc dưới bên phải: giỏi ảnh thường, dở X-quang. ConVIRT nằm góc trên bên trái: ngược lại. Hệ nhóm chọn nằm ở góc trên bên phải, tức được cả hai. Cụ thể: zero-shot RSNA từ bốn mươi phẩy ba lên tám mươi tư phẩy ba, tăng bốn mươi bốn điểm; còn trung bình bốn tập ảnh thường chỉ hụt không phẩy năm điểm. Và vẫn chỉ là một mô hình duy nhất."
+
+---
+
+## Slide 14. Bỏ thử từng thành phần: cái nào cũng cần · Nguyệt · 0,50 phút
+
+**Chữ trên slide:**
+
+> ### Bỏ lần lượt từng thành phần khỏi hệ đã chọn
+>
+> | Bỏ gì | Thước đo | Trước → sau |
+> |---|---|---|
+> | bộ câu `ensemble` | ZS RSNA | 84,3 → **76,5** |
+> | trộn cặp ảnh web | TB ảnh thường | 84,4 → 82,6 |
+> | 5,5 nghìn ROCOv2 | văn bản→ảnh | 33,1 → 24,2 |
+> | **chưng cất ×100** | TB ảnh thường | 82,5 → **55,0** |
+>
+> **Chưng cất không phải trang trí — bỏ nó là sụp 27 điểm ảnh thường**
+
+**Biểu đồ:** `fig34_vi_sao_tung_thanh_phan`
+
+![fig34_vi_sao_tung_thanh_phan](figures/fig34_vi_sao_tung_thanh_phan.png) — **cột tụt (waterfall)**, mỗi cột là một thành phần bị bỏ, chiều dài cột = số điểm mất đi. Cột chưng cất dài áp đảo, nhìn là biết cái nào quan trọng nhất.
+
+> **Lời nói (~30 giây):** "Để chứng minh không thành phần nào là trang trí, nhóm bỏ thử từng cái; chiều dài cột là số điểm mất đi. Bỏ bộ câu nhắc, zero-shot tụt tám điểm. Bỏ ROCOv2, tìm ảnh bằng câu tụt chín điểm. Cột dài nhất là chưng cất: bỏ nó thì ảnh thường sụp xuống năm mươi lăm — đúng cái neo chống quên ở slide mười hai. Dòng này đo trên bản B ba mươi hai nên con số nền hơi khác."
+
+---
+
+## Slide 15. Ba câu hỏi, ba câu trả lời · Nguyệt · 0,75 phút
+
+**Chữ trên slide:**
+
+> | | |
+> |---|---|
+> | **CH1** trọng số công bố có đúng? | **22/25 ô trong 1 điểm**; ngoại lệ MNIST truy về phía bài báo |
+> | **CH2** giản lược còn ổn khi mất quy mô? | **Không** — và giá nằm ở **công thức**, không ở kiến trúc |
+> | **CH3** cải tiến được gì? | **+44,0 điểm X-quang, giữ 99,4% ảnh thường, 1 mô hình** |
+>
+> ### Hạn chế
+>
+> - Không huấn luyện lại CLIP — mức 3 chỉ tái lập **thuật toán**
+> - Không dùng MIMIC-CXR (IU nhỏ hơn ~65 lần) → **mọi so sánh với ConVIRT là trên cùng IU X-ray**
+> - Không có probe ImageNet · 3 seed · ảnh web chưng cất lấy từ test Flickr30k/COCO
+
+**Biểu đồ:** `fig32_he_chon_so_clip_goc`
+
+![fig32_he_chon_so_clip_goc](figures/fig32_he_chon_so_clip_goc.png) — đủ 10 thước đo, cột xám CLIP gốc và cột đậm hệ được chọn, vạch ngang ConVIRT. Năm thước đo X-quang bên trái vọt lên, bốn tập ảnh thường bên phải gần như bằng nhau — tóm cả báo cáo trong một hình.
+
+> **Lời nói (~45 giây):** "Ba câu hỏi đều có câu trả lời. Câu một: trọng số công bố cho đúng số của bài báo ở hai mươi hai trên hai mươi lăm ô, với một ngoại lệ truy được về phía bài báo chứ không phải phía nhóm. Câu hai: mệnh đề CLIP là ConVIRT giản lược đúng, nhưng là mệnh đề có điều kiện, và điều kiện là bốn trăm triệu cặp; ở quy mô nhỏ thì giá phải trả nằm ở công thức huấn luyện chứ không ở kiến trúc. Câu ba: nhóm đưa zero-shot X-quang từ dưới mức ngẫu nhiên lên vượt ConVIRT trong khi giữ chín mươi chín phần trăm năng lực ảnh thường. Hạn chế lớn nhất: nhóm không huấn luyện lại CLIP, và không dùng được MIMIC-CXR nên IU X-ray nhỏ hơn khoảng sáu mươi lăm lần, vì vậy mọi so sánh với ConVIRT là trên cùng tập IU. Xin mời xem demo."
+
+---
+
+# DEMO — 5 phút cuối, gồm Q&A (Nguyệt chạy, cả ba trả lời)
+
+| Bước | Việc | Phút |
+|---|---|---|
+| 1 | Mở demo, **hai mô hình cạnh nhau**: CLIP B/16 gốc và hệ được chọn. Nói trước sẽ thấy gì, rồi mới bấm | 0:30 |
+| 2 | Một ảnh X-quang có bệnh: CLIP gốc đoán ngược, hệ được chọn đoán đúng — đây là 40,3 → 84,3 ở slide 13, **nhìn thấy được** | 1:30 |
+| 3 | Một ảnh thường (mèo, máy bay): **cả hai đều đúng** — đây là 99,4% năng lực giữ lại | 1:00 |
+| 4 | Đổi bộ câu nhắc trên **cùng một ảnh** để thấy prompt đổi kết quả (slide 5 và dòng đầu slide 14) | 0:30 |
+| 5 | Q&A | 1:30 |
+
+**Chuẩn bị trước, không làm tại chỗ:** tải sẵn hai mô hình **trước khi vào phòng**; chuẩn bị 4–6 ảnh đã thử và biết chắc kết quả; có **ảnh chụp màn hình dự phòng** trong slide. Không bấm vào ảnh chưa thử bao giờ.
+
+---
+
+# Slide dự phòng (đặt sau slide 15, không trình bày)
+
+| # | Nội dung | Mở khi bị hỏi |
+|---|---|---|
+| **D1** | Phụ lục A.1 + A.3 đầy đủ: 8 tập zero-shot, 6 tập probe kèm C chọn được | "số đầy đủ đâu" |
+| **D2** | **Mục 2.7 — mọi thay đổi thiết lập kèm ràng buộc tài nguyên** (9 dòng) | "sao không chạy probe ImageNet / sao chỉ 7 tập" — **quan trọng nhất**, vì đề cho phép đổi settings theo tài nguyên |
+| **D3** | Phụ lục B đầy đủ — 10 cách đo MNIST trên ViT, 8 trên cả 5 mô hình ResNet | "chắc chắn không phải lỗi cài đặt?" |
+| **D4** | Phụ lục C.1 đủ 9 dòng, có cột τ cuối (τ học được 81,7 · λ = 0,5 82,1 · chiếu tuyến tính 82,7 · chỉ cắt vuông 82,8 nhưng ZS tụt còn 73,8) | "từng công tắc ra sao" |
+| **D5** | Phụ lục A.6 mốc ResNet-50, từng hiệu số nhóm / bài báo | "không có probe ImageNet thì sao kiểm được luận điểm chính" |
+| **D6** | Phụ lục A.7 few-shot + lý do hai tập không khớp là **hiệu ứng trần** | "few-shot lệch sao" |
+| **D7** | Phụ lục D.1 đủ 10 dòng + D.2 cấu hình (`--distill 100 --mix-web 1 --web-coco`) | "cấu hình hệ được chọn là gì" |
+| **D8** | `fig17_wiseft` + công thức trộn trọng số θ(α) | "có cách khác giữ ảnh thường không" |
+| **D9** | Mục 2.8 — 3 seed, trung bình ± lệch chuẩn, mức ngẫu nhiên từng thước đo | "có chắc không phải nhiễu" |
+| **D10** | Mục 4.3 — điều nhóm nghĩ sai lúc đầu (tưởng phải *thêm* thành phần ConVIRT) | "quá trình làm thế nào" — đáng trả lời, nó cho thấy nhóm tự sửa giả thuyết |
+| **D11** | `fig23_tuong_phan_clip` — ma trận N×N 4×4, công thức loss đối xứng, τ học được, N = 32.768 so với N = 32 của ConVIRT | "loss tương phản cụ thể tính thế nào" |
+
+---
+
+# Việc còn phải làm
+
+1. ~~Vẽ 2 hình mới~~ — **xong 7/12:** `fig36_mnist_bien_the` (slide 7), `fig37_matran_2x2` (slide 10), `fig38_vi_sao_cai_tien` (slide 11) và `fig39_pipeline_clip` (slide 8), đều nằm trong `figures/`.
+2. **Cắt file này thành ba file** theo kế hoạch: `report/slide_phan1.md` (Nha, slide 1–6), `slide_phan2.md` (Toại, 7–10), `slide_phan3.md` (Nguyệt, 11–14 + demo).
+3. Ghi **"nhóm"** hoặc **"bài báo"** ở tiêu đề mỗi bảng và mỗi biểu đồ, để người nghe không lẫn hai nguồn số.
+4. Nguồn hình của bài báo ghi ở chân hình: "[Radford et al., 2021, arXiv:2103.00020]".
+5. Mỗi người **bấm đồng hồ** một lượt phần mình. Quá giờ thì **cắt chữ trên slide, không nói nhanh hơn** — chữ trên slide đã là mức tối thiểu để hiểu, phần còn lại nằm ở lời nói.
+6. Chạy liền ba phần một lượt trước buổi thi: hai chỗ nối (slide 6→7 và 10→11) là chỗ dễ trùng ý nhất.
+7. Mỗi người phải trả lời được về **mọi** slide trong phần mình, kể cả dự phòng — đề cho 5 phút Q&A và không chia câu hỏi theo người.
