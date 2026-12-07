@@ -458,6 +458,53 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 | **D9** | Mục 2.8 — 3 seed, trung bình ± lệch chuẩn, mức ngẫu nhiên từng thước đo | "có chắc không phải nhiễu" |
 | **D10** | Mục 4.3 — điều nhóm nghĩ sai lúc đầu (tưởng phải *thêm* thành phần ConVIRT) | "quá trình làm thế nào" — đáng trả lời, nó cho thấy nhóm tự sửa giả thuyết |
 | **D11** | `fig23_tuong_phan_clip` — ma trận N×N 4×4, công thức loss đối xứng, τ học được, N = 32.768 so với N = 32 của ConVIRT | "loss tương phản cụ thể tính thế nào" |
+| **D12** | **Vì sao CLIP vẫn là đóng góp lớn** — nội dung đầy đủ ở ngay dưới bảng này | "CLIP chỉ hơn ConVIRT ở dữ liệu thì bài báo có ý nghĩa gì" · "sao không dùng thẳng ConVIRT" |
+
+---
+
+## Nội dung slide D12 — Vì sao CLIP vẫn là đóng góp lớn
+
+Slide này **không trình bày**, chỉ mở khi bị hỏi. Nó trả lời đúng một câu: nếu CLIP chỉ
+hơn ConVIRT ở dữ liệu, thì bài báo đóng góp gì?
+
+**Chữ trên slide:**
+
+> ### CLIP không phát minh kiến trúc — nó chứng minh một mệnh đề
+>
+> | | ConVIRT | CLIP |
+> |---|---|---|
+> | Hỏi gì | văn bản có giúp biểu diễn ảnh y khoa tốt hơn không? | văn bản ở quy mô web có **thay được nhãn** không? |
+> | Bước cuối | vẫn cần nhãn (linear probe) | **không cần nhãn** — zero-shot bằng câu, mở vốn từ |
+>
+> ### Bốn giản lược không phải lười — chúng là **điều kiện để scale**
+>
+> - bỏ khởi tạo sẵn là **bắt buộc**: nếu khởi tạo từ ResNet đã học ImageNet thì mệnh đề "zero-shot ImageNet sánh ResNet-50 có giám sát" **tự sụp**
+> - chiếu tuyến tính · loss đối xứng · chỉ cắt vuông → rẻ mỗi bước → batch **32.768** (ConVIRT: **32**)
+>
+> ### Và nhóm đo ra **điều kiện** của mệnh đề — thứ bài báo không làm
+>
+> - mất 400 triệu cặp: từng giản lược đều phải trả giá, bỏ hết cùng lúc → mức ngẫu nhiên
+> - giá nằm ở **công thức**, không ở kiến trúc: 2×2 cho **−10,3** so với **−1,5** điểm
+> - ở miền chuyên, CLIP gốc **40,3** — dưới mức đoán ngẫu nhiên 50
+> - **MNIST 88,3 không dùng lại được** bằng trọng số công khai (nhóm đo 79,2)
+
+**Biểu đồ:** không có. Đây là slide chữ, mở ra để trả lời, không để trình bày.
+
+> **Lời nói (~50 giây, chỉ khi bị hỏi):** "Câu hỏi hay, và nhóm có chuẩn bị. CLIP đúng là không
+> phát minh kiến trúc mới — slide mười của nhóm cho thấy đổi kiến trúc chỉ mất một phẩy năm điểm.
+> Nhưng ConVIRT hỏi một câu khác: văn bản có giúp biểu diễn tốt hơn không, và bước cuối vẫn cần
+> nhãn. CLIP hỏi: văn bản ở quy mô web có thay hẳn được nhãn không, cho bất kỳ bài nào. Trước
+> CLIP không ai biết câu đó đúng hay sai. Thứ hai, bốn chỗ giản lược không phải làm biếng mà là
+> điều kiện để chạy được bốn trăm triệu cặp: ba chỗ cắt chi phí mỗi bước nên batch lên ba mươi
+> hai nghìn, còn chỗ thứ tư — bỏ trọng số khởi tạo sẵn — thì bắt buộc, vì nếu khởi tạo từ một
+> ResNet đã học nhãn ImageNet thì mệnh đề zero-shot ImageNet không còn nghĩa gì. Và điểm cuối:
+> nhóm không bảo CLIP hoàn hảo. Nhóm đo ra mệnh đề ấy đúng trong điều kiện nào — mất quy mô thì
+> hỏng, ở miền chuyên thì dưới mức đoán bừa, và có một ô số không dùng lại được. Đó mới là phần
+> bài báo không làm."
+
+**Lưu ý khi trả lời:** lập luận "khởi tạo từ ResNet-ImageNet thì mệnh đề tự sụp" là **suy luận
+của nhóm**, không phải câu trích từ bài báo. Nói rõ như vậy nếu bị hỏi nguồn. Ba ý còn lại đều
+có số của nhóm chống lưng: độ bền ở slide 6, 2×2 ở slide 10, MNIST ở slide 7.
 
 ---
 
