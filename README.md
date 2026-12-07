@@ -6,7 +6,7 @@ Sườn slide báo cáo môn Hệ thống thông minh — Nhóm 14.
 lược của CLIP so với ConVIRT, và một hệ tinh chỉnh giữ được năng lực gốc.
 
 - [`SUON_SLIDE.md`](SUON_SLIDE.md) — sườn 15 slide: chữ trên slide, biểu đồ và lời nói
-  cho từng slide, kèm kịch bản demo 5 phút và 12 slide dự phòng.
+  cho từng slide, kèm kịch bản demo 5 phút và 13 slide dự phòng.
 - [`figures/`](figures) — các hình dùng trong slide, xuất từ `figures/make_figures.py`
   của repo mã nguồn.
 

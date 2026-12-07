@@ -349,6 +349,8 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 > | **chưng cất ×100 vào CLIP gốc đóng băng** | **chống quên ảnh thường** |
 > | tương phản ảnh web–câu web | chống quên ảnh thường |
 >
+> *Chưng cất = giữ một bản CLIP gốc **đóng băng** làm thầy; mỗi bước, trên cùng một batch ảnh web, bắt mô hình đang học xếp hạng câu **y như thầy**. Thầy không dạy cái đúng — thầy giữ cho trò **đừng trôi**.*
+>
 > **ViT-B/16 · 12 epoch *(không phải 30)* · 3 seed · không mượn thành phần nào của ConVIRT**
 
 **Biểu đồ:** `fig33_pipeline_he_chon`
@@ -459,6 +461,7 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 | **D10** | Mục 4.3 — điều nhóm nghĩ sai lúc đầu (tưởng phải *thêm* thành phần ConVIRT) | "quá trình làm thế nào" — đáng trả lời, nó cho thấy nhóm tự sửa giả thuyết |
 | **D11** | `fig23_tuong_phan_clip` — ma trận N×N 4×4, công thức loss đối xứng, τ học được, N = 32.768 so với N = 32 của ConVIRT | "loss tương phản cụ thể tính thế nào" |
 | **D12** | **Vì sao CLIP vẫn là đóng góp lớn** — nội dung đầy đủ ở ngay dưới bảng này | "CLIP chỉ hơn ConVIRT ở dữ liệu thì bài báo có ý nghĩa gì" · "sao không dùng thẳng ConVIRT" |
+| **D13** | **Chưng cất là gì, vì sao ×100** — nội dung đầy đủ ở ngay dưới bảng này | "chưng cất nghĩa là sao" · "sao chọn một trăm" · "có cách chống quên nào khác không" |
 
 ---
 
@@ -505,6 +508,46 @@ hơn ConVIRT ở dữ liệu, thì bài báo đóng góp gì?
 **Lưu ý khi trả lời:** lập luận "khởi tạo từ ResNet-ImageNet thì mệnh đề tự sụp" là **suy luận
 của nhóm**, không phải câu trích từ bài báo. Nói rõ như vậy nếu bị hỏi nguồn. Ba ý còn lại đều
 có số của nhóm chống lưng: độ bền ở slide 6, 2×2 ở slide 10, MNIST ở slide 7.
+
+---
+
+## Nội dung slide D13 — Chưng cất là gì, và vì sao ×100
+
+Mở khi bị hỏi về loss thứ hai của hệ cải tiến.
+
+**Chữ trên slide:**
+
+> ### Chưng cất = bắt trò bắt chước thầy, không phải học từ nhãn
+>
+> 1. Giữ **hai bản CLIP**: bản OpenAI **đóng băng** (thầy) và bản đang tinh chỉnh (trò)
+> 2. Cho **cả hai** chấm cùng một batch ảnh–câu web → hai ma trận độ giống N×N
+> 3. Phạt bằng KL để phân bố của trò bám theo thầy
+>
+> $$\mathcal{L}_{\text{distill}} = \mathrm{KL}\big(p^{\text{gốc}} \,\big\|\, p^{\text{học}}\big), \qquad p_{ij} = \mathrm{softmax}_j(s_{ij})$$
+>
+> | ViT-B/16, 3 seed · CLIP gốc 84,9 | TB 4 tập ảnh thường |
+> |---|---|
+> | có chưng cất ×100 (`kd100`) | **81,7** — giữ **96%** |
+> | **bỏ chưng cất** (tinh chỉnh thường) | **24,0** — còn **28%** |
+>
+> **Vì sao đúng ×100:** quy tắc đặt trước — lấy mức phạt **mạnh nhất** mà loss kiểm định IU
+> không kém bản tinh chỉnh thường quá 1%. `kd100` kém 0,7% → đạt; nặng hơn nữa thì neo bắt đầu
+> cản việc học X-quang.
+>
+> **Hai cách chống quên khác đều trượt cùng quy tắc:** L2-SP (phạt trọng số lệch khỏi gốc) nhẹ
+> nhất đã kém 2,1%; chỉ học 4 khối cuối kém 2,2%. WiSE-FT sửa quên **sau** khi học, còn chưng cất
+> giữ mô hình **trong lúc** học — và chưng cất thắng: ảnh thường **81,7** so với **72,8**.
+
+**Biểu đồ:** không có, hoặc dùng lại `fig34_vi_sao_tung_thanh_phan` — cột "bỏ chưng cất" dài áp đảo.
+
+> **Lời nói (~40 giây, chỉ khi bị hỏi):** "Chưng cất tri thức là bắt mô hình đang học bắt chước một
+> mô hình thầy thay vì học từ nhãn. Ở đây nhóm giữ hai bản CLIP: bản gốc của OpenAI đóng băng làm
+> thầy, và bản đang tinh chỉnh làm trò. Mỗi bước, nhóm lấy một batch ảnh và câu lấy từ web, cho cả
+> hai cùng chấm, ra hai ma trận độ giống, rồi phạt bằng KL để trò xếp hạng y như thầy. Thầy không
+> dạy cái gì đúng cả — thầy chỉ giữ cho trò đừng trôi khỏi chính nó lúc ban đầu. Con số: bỏ chưng
+> cất thì ảnh thường sụp từ tám mươi tư phẩy chín xuống hai mươi tư, giữ thì được tám mươi mốt
+> phẩy bảy, tức chín mươi sáu phần trăm. Hệ số một trăm không phải chọn bừa: quy tắc đặt trước là lấy mức phạt mạnh nhất mà loss
+> kiểm định không kém bản tinh chỉnh thường quá một phần trăm, và một trăm kém không phẩy bảy."
 
 ---
 
