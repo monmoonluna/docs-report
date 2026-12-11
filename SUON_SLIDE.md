@@ -266,7 +266,7 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 
 ---
 
-## Slide 9. CH2 · Kết quả — mất quy mô thì mỗi chỗ giản lược đều phải trả giá · Toại · 0,75 phút
+## Slide 9. CH2 · Kết quả — mất quy mô thì mỗi chỗ giản lược đều làm tụt điểm · Toại · 0,75 phút
 
 **Chữ trên slide:**
 
@@ -287,7 +287,7 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 
 ![fig14_muc3_ketqua](figures/fig14_muc3_ketqua.png) — **bốn ô, mỗi ô một thước đo** (RSNA linear 1% · truy hồi văn bản→ảnh · ZS RSNA · ZS CheXpert), **bảy thiết lập xếp dọc** từ “ConVIRT mặc định” tới “gộp tất cả, từ đầu” — bảng trên slide chỉ lấy 3 trong 7 hàng đó. Là **chấm tròn, không phải cột**: chấm xanh = ConVIRT, chấm cam = bật công tắc kiểu CLIP; **dải xám** = khoảng dao động của ConVIRT qua 3 seed; **vạch chấm dọc** = mức ngẫu nhiên (50 cho AUC, 12,5 cho P@10). **Hình không có thanh sai số** — độ lệch chuẩn đọc ở ô đầu, qua các **vòng rỗng của từng seed probe** tãi rộng ra.
 
-> **Lời nói (~45 giây):** "Kết quả: khi lấy đi bốn trăm triệu cặp, từng chỗ giản lược đều phải trả giá. Hàng trên là ConVIRT mặc định. Hàng gộp mọi thay đổi kiểu CLIP nhưng vẫn giữ trọng số khởi tạo sẵn thì không sụp, nhưng nhìn các vòng rỗng từng seed tãi rộng hẳn ra ở ô đầu thì thấy độ lệch chuẩn nhảy từ không phẩy một lên mười sáu phẩy hai, nghĩa là đặc trưng trở nên khó huấn luyện. Hàng cuối là đúng công thức CLIP, huấn luyện từ đầu: chấm rơi đúng vạch chấm dọc, tức mức đoán ngẫu nhiên, mô hình không học được gì. Và chiều ngược lại cũng đáng nói: chính CLIP gốc với bốn trăm triệu cặp ảnh web chỉ được ba mươi lăm trên X-quang, dưới mức ngẫu nhiên. Quy mô web không thay được dữ liệu đúng miền."
+> **Lời nói (~45 giây):** "Kết quả: khi lấy đi bốn trăm triệu cặp, từng chỗ giản lược đều làm tụt điểm. Hàng trên là ConVIRT mặc định. Hàng gộp mọi thay đổi kiểu CLIP nhưng vẫn giữ trọng số khởi tạo sẵn thì không sụp, nhưng nhìn các vòng rỗng từng seed tãi rộng hẳn ra ở ô đầu thì thấy độ lệch chuẩn nhảy từ không phẩy một lên mười sáu phẩy hai, nghĩa là đặc trưng trở nên khó huấn luyện. Hàng cuối là đúng công thức CLIP, huấn luyện từ đầu: chấm rơi đúng vạch chấm dọc, tức mức đoán ngẫu nhiên, mô hình không học được gì. Và chiều ngược lại cũng đáng nói: chính CLIP gốc với bốn trăm triệu cặp ảnh web chỉ được ba mươi lăm trên X-quang, dưới mức ngẫu nhiên. Quy mô web không thay được dữ liệu đúng miền."
 
 ---
 
@@ -433,7 +433,7 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 > ### Đóng góp  *(cột trái)*
 >
 > - **CH1 — Trọng số công bố cho đúng số bài báo:** 22/25 ô so sánh lệch **≤ 1 điểm**. Ô MNIST lệch thì dấu vết chỉ về **phía bài báo** (OpenCLIP đo độc lập cũng 79,2).
-> - **CH2 — Mất 400 triệu cặp thì chỗ giản lược nào cũng phải trả giá.** Thiết kế **2×2** *(không có trong cả hai bài báo)* chỉ ra giá nằm ở **công thức**: đổi công thức **−10,3**, đổi kiến trúc chỉ **−1,5**.
+> - **CH2 — Thiếu 400 triệu cặp thì chỗ giản lược nào cũng làm tụt điểm.** Thiết kế **2×2** *(không có trong cả hai bài báo)* chỉ ra chỗ tụt nặng là **công thức**, không phải kiến trúc: đổi công thức **−10,3**, đổi kiến trúc chỉ **−1,5**.
 > - **CH3 — Hệ ba loss được cả hai bên:** zero-shot X-quang **40,3 → 84,3** (ConVIRT 78,9), ảnh thường vẫn **84,4** so với 84,9. **Một** mô hình, không thêm lớp nào.
 >
 > ### Hạn chế  *(cột phải, trên)*
@@ -451,7 +451,7 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 
 **Biểu đồ:** **không có — slide kết luận để chữ**, đúng như slide kết luận của bản ConVIRT. Hình tổng `fig32_he_chon_so_clip_goc` (ba ô, đủ 10 thước đo) để ở **slide dự phòng D14**, mở khi bị hỏi số đầy đủ.
 
-> **Lời nói (~51 giây):** "Kết luận, theo ba câu hỏi. Câu một: trọng số công bố cho đúng số bài báo ở hai mươi hai trên hai mươi lăm ô; riêng ô MNIST thì dấu vết chỉ về phía bài báo chứ không phải phía nhóm. Câu hai: mất bốn trăm triệu cặp thì chỗ giản lược nào cũng phải trả giá, và thiết kế hai nhân hai — thí nghiệm không có trong cả hai bài báo — cho thấy giá nằm ở công thức: đổi công thức mất mười phẩy ba điểm, đổi kiến trúc chỉ mất một phẩy năm. Câu ba: hệ ba loss đưa zero-shot X-quang từ bốn mươi phẩy ba lên tám mươi tư phẩy ba, vượt ConVIRT, mà ảnh thường vẫn tám mươi tư phẩy bốn. Hạn chế lớn nhất: không huấn luyện lại CLIP, và không có MIMIC-CXR nên mọi so sánh với ConVIRT đều trên cùng tập IU. Và một điều nhóm muốn để lại: ba trong bốn lỗi tìm được đều không ném ra lỗi nào — tái lập chủ yếu là đi kiểm chính mình. Xin mời xem demo."
+> **Lời nói (~51 giây):** "Kết luận, theo ba câu hỏi. Câu một: trọng số công bố cho đúng số bài báo ở hai mươi hai trên hai mươi lăm ô; riêng ô MNIST thì dấu vết chỉ về phía bài báo chứ không phải phía nhóm. Câu hai: mất bốn trăm triệu cặp thì chỗ giản lược nào cũng làm tụt điểm, và thiết kế hai nhân hai — thí nghiệm không có trong cả hai bài báo — cho thấy tụt nặng là ở công thức: đổi công thức mất mười phẩy ba điểm, đổi kiến trúc chỉ mất một phẩy năm. Câu ba: hệ ba loss đưa zero-shot X-quang từ bốn mươi phẩy ba lên tám mươi tư phẩy ba, vượt ConVIRT, mà ảnh thường vẫn tám mươi tư phẩy bốn. Hạn chế lớn nhất: không huấn luyện lại CLIP, và không có MIMIC-CXR nên mọi so sánh với ConVIRT đều trên cùng tập IU. Và một điều nhóm muốn để lại: ba trong bốn lỗi tìm được đều không ném ra lỗi nào — tái lập chủ yếu là đi kiểm chính mình. Xin mời xem demo."
 
 ---
 
@@ -532,8 +532,8 @@ hơn ConVIRT ở dữ liệu, thì bài báo đóng góp gì?
 >
 > ### Và nhóm đo ra **điều kiện** của mệnh đề — thứ bài báo không làm
 >
-> - mất 400 triệu cặp: từng giản lược đều phải trả giá, bỏ hết cùng lúc → mức ngẫu nhiên
-> - giá nằm ở **công thức**, không ở kiến trúc: 2×2 cho **−10,3** so với **−1,5** điểm
+> - mất 400 triệu cặp: từng giản lược đều làm tụt điểm, bỏ hết cùng lúc → mức ngẫu nhiên
+> - tụt nặng ở **công thức**, không ở kiến trúc: 2×2 cho **−10,3** so với **−1,5** điểm
 > - ở miền chuyên, CLIP gốc **40,3** — dưới mức đoán ngẫu nhiên 50
 > - **MNIST 88,3 không dùng lại được** bằng trọng số công khai (nhóm đo 79,2)
 
