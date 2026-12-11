@@ -404,9 +404,9 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 
 **Biểu đồ:** `fig34_vi_sao_tung_thanh_phan`
 
-![fig34_vi_sao_tung_thanh_phan](figures/fig34_vi_sao_tung_thanh_phan.png) — **cột ngang chạy sang trái từ vạch 0**, mỗi hàng là một thứ bị bỏ, chiều dài = số điểm mất đi. **Hình có 5 hàng, bảng trên slide có 4**: hàng dài nhất là “toàn bộ phần tinh chỉnh” **−44,0**, nhưng đó là mốc *về lại CLIP gốc* chứ không phải một thành phần. Dài nhất **trong các thành phần** là chưng cất **−27,5**.
+![fig34_vi_sao_tung_thanh_phan](figures/fig34_vi_sao_tung_thanh_phan.png) — **tạ đơn**: mỗi hàng một thứ bị bỏ, **chấm cam = hệ được chọn, chấm xám = sau khi bỏ**, thanh xám nối hai chấm chính là phần mất đi. Khác bản cột cũ ở chỗ **đọc được cả giá trị thật**, không chỉ độ chênh. **Hình có 5 hàng, bảng trên slide có 4**: hàng trên cùng “toàn bộ phần tinh chỉnh” 84,3 → 40,3 là mốc *về lại CLIP gốc*, không phải một thành phần; dài nhất **trong các thành phần** là chưng cất 82,5 → 55,0. Ba thước đo khác thang nằm chung một trục nên **chỉ so trong dòng**; vạch chấm dọc ở 50 chỉ có nghĩa với hai dòng AUC.
 
-> **Lời nói (~30 giây):** "Để chứng minh không thành phần nào là trang trí, nhóm bỏ thử từng cái; chiều dài cột là số điểm mất đi. Bỏ bộ câu nhắc, zero-shot tụt tám điểm. Bỏ ROCOv2, tìm ảnh bằng câu tụt chín điểm. Hàng dài nhất trong các thành phần là chưng cất: bỏ nó thì ảnh thường sụp xuống năm mươi lăm — đúng cái neo chống quên ở slide mười hai. Dòng đó đo trên bản B ba mươi hai nên con số nền hơi khác. Hàng trên cùng chỉ là mốc: bỏ cả phần tinh chỉnh thì về đúng CLIP gốc."
+> **Lời nói (~30 giây):** "Để chứng minh không thành phần nào là trang trí, nhóm bỏ thử từng cái. Chấm cam là hệ được chọn, chấm xám là sau khi bỏ, thanh xám nối hai chấm là phần mất đi. Bỏ bộ câu nhắc, zero-shot tụt từ tám mươi tư phẩy ba xuống bảy mươi sáu phẩy năm. Bỏ ROCOv2, tìm ảnh bằng câu tụt từ ba mươi ba xuống hai mươi tư. Thanh dài nhất trong các thành phần là chưng cất: ảnh thường sụp từ tám mươi hai phẩy năm xuống năm mươi lăm — đúng cái neo chống quên ở slide mười hai; dòng đó đo trên bản B ba mươi hai nên con số nền hơi khác. Hàng trên cùng chỉ là mốc: bỏ cả phần tinh chỉnh thì về đúng CLIP gốc, bốn mươi phẩy ba."
 
 ---
 
