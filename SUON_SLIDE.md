@@ -448,15 +448,31 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 
 # DEMO — 5 phút cuối, gồm Q&A (Nguyệt chạy, cả ba trả lời)
 
+**Chạy bằng `clip_repro/demo_clip.py`** — bốn tab, hai mô hình cạnh nhau. Kịch bản dưới đây **chỉ dùng những gì demo thật sự làm được**; tab 4 và ô nhãn tự gõ ở tab 3 để dành cho Q&A.
+
 | Bước | Việc | Phút |
 |---|---|---|
-| 1 | Mở demo, **hai mô hình cạnh nhau**: CLIP B/16 gốc và hệ được chọn. Nói trước sẽ thấy gì, rồi mới bấm | 0:30 |
-| 2 | Một ảnh X-quang có bệnh: CLIP gốc đoán ngược, hệ được chọn đoán đúng — đây là 40,3 → 84,3 ở slide 13, **nhìn thấy được** | 1:30 |
-| 3 | Một ảnh thường (mèo, máy bay): **cả hai đều đúng** — đây là 99,4% năng lực giữ lại | 1:00 |
-| 4 | Đổi bộ câu nhắc trên **cùng một ảnh** để thấy prompt đổi kết quả (slide 5 và dòng đầu slide 14) | 0:30 |
+| 1 | Mở demo, **hai cột cạnh nhau**: `CLIP B/16 gốc` và `CLIP cải tiến`. Nói trước sẽ thấy gì, rồi mới bấm | 0:30 |
+| 2 | **Tab 1 — Zero-shot X-quang.** Bấm một ca có **Tràn dịch màng phổi** trong danh sách sẵn | 1:20 |
+| 3 | **Tab 2 — Tìm ảnh X-quang bằng câu.** Gõ một câu, so **top 5** của hai mô hình | 0:50 |
+| 4 | **Tab 3 — Ảnh thường.** Bấm một ảnh **mèo**, rồi một ảnh **máy bay** trong STL-10 | 0:50 |
 | 5 | Q&A | 1:30 |
 
-**Chuẩn bị trước, không làm tại chỗ:** tải sẵn hai mô hình **trước khi vào phòng**; chuẩn bị 4–6 ảnh đã thử và biết chắc kết quả; có **ảnh chụp màn hình dự phòng** trong slide. Không bấm vào ảnh chưa thử bao giờ.
+**Bước 2 — đọc đúng ba thứ có trên màn hình:** điểm của từng bệnh trong 4 bệnh · **thứ hạng của phim trong 388 phim** (bao nhiêu phần trăm số phim thấp hơn) · **AUC của từng mô hình trên cả kho**, kèm nhãn MeSH thật của ca đó. Phải nói rõ: điểm zero-shot **không có ngưỡng sẵn**, nên đây **không phải phán quyết có bệnh / không bệnh** — bằng chứng nằm ở **hai cột AUC đặt cạnh nhau**. Và nói luôn: kho này là **tập kiểm định IU X-ray, chấm theo nhãn MeSH**, không phải RSNA — con số 40,3 → 84,3 của slide 13 là RSNA, đừng gọi màn hình này là "40,3 → 84,3 nhìn thấy được".
+
+**Bước 3 — đây là thứ slide 13 ghi "văn bản→ảnh 16,0 → 33,1".** Gõ *"tràn dịch màng phổi hai bên"*, chọn nhãn để chấm; trang hiện top 5 của mỗi mô hình, đánh dấu **trúng / trượt** theo nhãn MeSH và cho biết **tỉ lệ nền** của nhãn đó trong kho để so với đoán mò. Câu tiếng Việt được dịch sang tiếng Anh trước và trang hiện bản dịch.
+
+**Bước 4 — đây là phần "không quên"**, tức 84,4 so với 84,9 ở slide 15: zero-shot 10 lớp STL-10, hai mô hình đều đúng, kèm độ chính xác đã đo trên cả 8.000 ảnh test.
+
+**Để dành cho Q&A, không diễn:** **tab 4** (gõ câu, tìm trong 8.000 ảnh STL-10 — trả lời "CLIP có sinh ảnh không": không, chỉ tìm ảnh có sẵn) và **ô nhãn tự gõ ở tab 3** (nhãn tự gõ dùng **một** mẫu câu `a photo of a {}.`, còn mặc định dùng **bộ ensemble** — đây mới là chỗ thấy được tác dụng của cách viết câu nhắc). **Tab 1 không có nút đổi bộ câu**, nó dùng bộ `ensemble` cố định trong mã, nên đừng hứa sẽ đổi bộ câu trên ảnh X-quang.
+
+**Chuẩn bị trước, không làm tại chỗ:**
+
+- **Chạy đúng trên máy đã có cache.** `clip_repro/runs/demo_cache/` hiện có đủ 4 tệp (388 phim + 8.000 ảnh STL-10, mỗi thứ × 2 mô hình). Máy khác hoặc xoá cache thì lần mở đầu phải mã hoá lại **~1 giờ CPU**.
+- **Lệnh chạy:** `cd clip_repro` rồi `../convirt_repro/.venv/Scripts/python demo_clip.py`, mở `http://localhost:7861`. Mở và bấm thử **trước khi vào phòng**.
+- **Không chắc có mạng thì thêm `--no-translate`** và gõ tiếng Anh ở tab 2, 3, 4: bản dịch tiếng Việt cần `sentencepiece` và tải `opus-mt-vi-en` lần đầu.
+- **Chốt trước ca sẽ bấm.** Tab 1 có 4 bệnh (Tim to · Tràn dịch màng phổi · Xẹp phổi · Mờ phổi, viêm phổi), mỗi bệnh 2 ca sẵn cộng ca bình thường; các ca này do mã chọn theo thứ tự trong kho, **không chọn theo kết quả đẹp**, nên phải thử trước để biết ca nào nói rõ ý nhất.
+- **Ảnh chụp màn hình dự phòng** của cả ba tab, đặt sẵn trong slide. Không bấm vào ảnh chưa thử bao giờ.
 
 ---
 
