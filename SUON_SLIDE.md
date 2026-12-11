@@ -413,29 +413,36 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 
 ## Slide 15. Kết luận — ba câu trả lời, đóng góp và hạn chế · Nguyệt · 0,85 phút
 
+**Bố cục — theo đúng slide kết luận của bản ConVIRT:** tiêu đề đánh số, một **dải nhãn nhỏ** ngay dưới tiêu đề, rồi **hai cột** — trái là *Đóng góp*, phải là *Hạn chế* ở trên và *Thảo luận* ở dưới — và **một mũi tên chốt** ở góc dưới trái. Mỗi gạch đầu dòng **một ý**, không quá hai dòng chữ.
+
 **Chữ trên slide:**
 
-> | | |
-> |---|---|
-> | **CH1** trọng số công bố có đúng? | **22/25 ô trong 1 điểm**; ngoại lệ MNIST truy về phía bài báo |
-> | **CH2** giản lược còn ổn khi mất quy mô? | **Không** — và giá nằm ở **công thức**, không ở kiến trúc |
-> | **CH3** cải tiến được gì? | **+44,0 điểm X-quang, giữ 99,4% ảnh thường, 1 mô hình** |
+> # 8. Kết luận, hạn chế và demo
 >
-> ### Đóng góp
+> `Kết luận phần tái lập và phần cải tiến`
 >
-> - **Thiết kế 2×2** kiến trúc × công thức — **không có trong cả CLIP lẫn ConVIRT**, dự đoán ghi trước khi chấm
-> - **Hệ ba loss**: zero-shot X-quang từ **dưới mức ngẫu nhiên** lên **vượt ConVIRT**, trong **một** mô hình
-> - **Bài học phương pháp:** 3 trong 4 lỗi tìm được đều **không ném ra lỗi** — tái lập chủ yếu là đi kiểm chính mình
+> ### Đóng góp  *(cột trái)*
 >
-> ### Hạn chế
+> - **CH1 — Trọng số công bố cho đúng số bài báo:** 22/25 ô lệch **≤ 1 điểm**. Ô MNIST lệch thì dấu vết chỉ về **phía bài báo** (OpenCLIP đo độc lập cũng 79,2).
+> - **CH2 — Mất 400 triệu cặp thì chỗ giản lược nào cũng phải trả giá.** Thiết kế **2×2** *(không có trong cả hai bài báo)* chỉ ra giá nằm ở **công thức**: đổi công thức **−10,3**, đổi kiến trúc chỉ **−1,5**.
+> - **CH3 — Hệ ba loss được cả hai bên:** zero-shot X-quang **40,3 → 84,3** (ConVIRT 78,9), ảnh thường vẫn **84,4** so với 84,9. **Một** mô hình, không thêm lớp nào.
 >
-> - Không huấn luyện lại CLIP — mức 3 chỉ tái lập **thuật toán**
-> - Không dùng MIMIC-CXR (IU nhỏ hơn ~65 lần) → **mọi so sánh với ConVIRT là trên cùng IU X-ray**
-> - Không có probe ImageNet · 3 seed · ảnh web chưng cất lấy từ test Flickr30k/COCO
+> ### Hạn chế  *(cột phải, trên)*
+>
+> - Không huấn luyện lại CLIP — mức 3 chỉ tái lập **thuật toán**, không tái lập quy mô.
+> - Không có MIMIC-CXR; IU X-ray nhỏ hơn **~65 lần** → mọi so sánh với ConVIRT đều **trên cùng tập IU**.
+> - Không chạy được probe ImageNet (cần 140 GB, ổ còn 44); 3 seed; ảnh web cho chưng cất lấy từ test Flickr30k/COCO.
+>
+> ### Thảo luận  *(cột phải, dưới)*
+>
+> - **3 trong 4 lỗi nhóm tìm được đều không ném ra lỗi** — tái lập chủ yếu là đi kiểm chính mình, không phải chạy thêm thí nghiệm.
+> - Hướng tiếp: **MIMIC-CXR** để tách phần *thiếu dữ liệu* khỏi phần *thiếu phương pháp*.
+>
+> ➜ **Số của bài báo tái lập được; thứ không tái lập được là quy mô. Thêm neo chống quên thì một mô hình vừa đọc được X-quang vừa giữ được ảnh thường.**
 
-**Biểu đồ:** **không có — slide kết luận để chữ.** Ba khối (ba câu trả lời · đóng góp · hạn chế) đã kín slide, và người nghe lúc này cần câu chốt chứ không cần thêm số. Hình tổng `fig32_he_chon_so_clip_goc` (ba ô, đủ 10 thước đo) chuyển xuống **slide dự phòng D14**, mở khi bị hỏi số đầy đủ.
+**Biểu đồ:** **không có — slide kết luận để chữ**, đúng như slide kết luận của bản ConVIRT. Hình tổng `fig32_he_chon_so_clip_goc` (ba ô, đủ 10 thước đo) để ở **slide dự phòng D14**, mở khi bị hỏi số đầy đủ.
 
-> **Lời nói (~51 giây):** "Ba câu hỏi đều có câu trả lời. Câu một: trọng số công bố cho đúng số bài báo ở hai mươi hai trên hai mươi lăm ô, ngoại lệ duy nhất truy được về phía bài báo chứ không phải phía nhóm. Câu hai: mệnh đề CLIP là ConVIRT giản lược thì đúng, nhưng có điều kiện, và điều kiện là bốn trăm triệu cặp; mất quy mô thì giá phải trả nằm ở công thức, không ở kiến trúc. Câu ba: zero-shot X-quang từ dưới mức ngẫu nhiên lên vượt ConVIRT, giữ chín mươi chín phần trăm ảnh thường, trong một mô hình. Ba đóng góp: thiết kế hai nhân hai không có trong cả hai bài báo; hệ ba loss; và bài học phương pháp — ba trong bốn lỗi nhóm tìm được đều không ném ra lỗi nào, nên tái lập chủ yếu là đi kiểm chính mình. Hạn chế lớn nhất: không huấn luyện lại CLIP, và không dùng được MIMIC-CXR nên mọi so sánh với ConVIRT đều trên cùng tập IU. Xin mời xem demo."
+> **Lời nói (~51 giây):** "Kết luận, theo ba câu hỏi. Câu một: trọng số công bố cho đúng số bài báo ở hai mươi hai trên hai mươi lăm ô; riêng ô MNIST thì dấu vết chỉ về phía bài báo chứ không phải phía nhóm. Câu hai: mất bốn trăm triệu cặp thì chỗ giản lược nào cũng phải trả giá, và thiết kế hai nhân hai — thí nghiệm không có trong cả hai bài báo — cho thấy giá nằm ở công thức: đổi công thức mất mười phẩy ba điểm, đổi kiến trúc chỉ mất một phẩy năm. Câu ba: hệ ba loss đưa zero-shot X-quang từ bốn mươi phẩy ba lên tám mươi tư phẩy ba, vượt ConVIRT, mà ảnh thường vẫn tám mươi tư phẩy bốn. Hạn chế lớn nhất: không huấn luyện lại CLIP, và không có MIMIC-CXR nên mọi so sánh với ConVIRT đều trên cùng tập IU. Và một điều nhóm muốn để lại: ba trong bốn lỗi tìm được đều không ném ra lỗi nào — tái lập chủ yếu là đi kiểm chính mình. Xin mời xem demo."
 
 ---
 
