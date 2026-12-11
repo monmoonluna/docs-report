@@ -117,7 +117,7 @@ Tám mục bám **ba câu hỏi nghiên cứu**: 01–02 là nền chung, **CH1*
 > ### Bài báo này không tái lập được theo cách thông thường
 >
 > - **WIT 400 triệu cặp** — không công bố
-> - **`openai/CLIP`** — chỉ có mã suy luận, không có mã huấn luyện
+> - **`openai/CLIP`** — chỉ có mã để **chạy** mô hình, không có mã để **huấn luyện**
 > - **592 V100 × 18 ngày** — nhóm có 1 CPU + 1 GPU cá nhân
 >
 > ### → Tách thành ba mức
@@ -134,7 +134,7 @@ Tám mục bám **ba câu hỏi nghiên cứu**: 01–02 là nền chung, **CH1*
 
 ![fig1_quy_trinh_tai_lap_clip](figures/fig1_quy_trinh_tai_lap_clip.png) — **ba làn ngang: Mức 1 · Mức 3 · Cải tiến**, mỗi làn đọc từ trái sang theo ba cột **Dữ liệu → Huấn luyện → Đánh giá**. **Trên hình không có làn mức 2** — đúng với việc nhóm bỏ nó, nên khi nói tới mức 2 thì chỉ vào bảng, đừng chỉ vào hình. Hộp **nét đứt xám** là phần nhóm không tự chạy: WIT 400 triệu cặp và 592 V100 × 18 ngày.
 
-> **Lời nói (~54 giây):** "Xin nói ngay điều kiện: bài báo này không tái lập được theo cách thông thường. Tập dữ liệu bốn trăm triệu cặp không được công bố. Kho mã của OpenAI chỉ có phần suy luận, không có mã huấn luyện. Chi phí gốc là năm trăm chín mươi hai GPU mười tám ngày; nhóm có một CPU và một GPU cá nhân. Đây là tiền đề của đề tài chứ không phải lý do dừng, nên nhóm đổi câu hỏi: phần nào kiểm được bằng tài nguyên thật. Mức một kiểm kết quả đã công bố, chạy đủ chín trên chín mô hình. Mức ba kiểm thuật toán, mười bảy mô hình. Mức hai nhóm cố ý không làm, và đây là quyết định phương pháp chứ không phải thiếu máy: chính bài báo cho thấy ResNet-50 trên mười lăm triệu ảnh chỉ được ba mươi mốt phần trăm, mà một con số thấp như vậy không phân biệt được phương pháp sai với dữ liệu chưa đủ."
+> **Lời nói (~54 giây):** "Xin nói ngay điều kiện: bài báo này không tái lập được theo cách thông thường. Tập dữ liệu bốn trăm triệu cặp không được công bố. Kho mã của OpenAI chỉ có phần chạy mô hình, không có mã huấn luyện. Chi phí gốc là năm trăm chín mươi hai GPU mười tám ngày; nhóm có một CPU và một GPU cá nhân. Đây là tiền đề của đề tài chứ không phải lý do dừng, nên nhóm đổi câu hỏi: phần nào kiểm được bằng tài nguyên thật. Mức một kiểm kết quả đã công bố, chạy đủ chín trên chín mô hình. Mức ba kiểm thuật toán, mười bảy mô hình. Mức hai nhóm cố ý không làm, và đây là quyết định phương pháp chứ không phải thiếu máy: chính bài báo cho thấy ResNet-50 trên mười lăm triệu ảnh chỉ được ba mươi mốt phần trăm, mà một con số thấp như vậy không phân biệt được phương pháp sai với dữ liệu chưa đủ."
 
 ---
 
@@ -167,7 +167,7 @@ Tám mục bám **ba câu hỏi nghiên cứu**: 01–02 là nền chung, **CH1*
 
 **Chữ trên slide:**
 
-> # 22/25 ô lệch ≤ 1 điểm
+> # 22/25 ô so sánh lệch ≤ 1 điểm
 >
 > | Thử nghiệm | Nhóm | Bài báo |
 > |---|---|---|
@@ -176,6 +176,9 @@ Tám mục bám **ba câu hỏi nghiên cứu**: 01–02 là nền chung, **CH1*
 > | Độ bền ImageNet-R, L/14@336px | **89,0** | 88,9 |
 > | Truy hồi Flickr30k văn bản R@1 | 87,6 | 88,0 |
 >
+> *Một **ô so sánh** = một mô hình, trên một tập, với một thước đo — nhóm đếm được 25 ô.*
+> ***Linear probe** = **đóng băng** CLIP, chỉ huấn luyện một lớp phân loại đặt lên trên đặc trưng của nó.*
+>
 > **Prompt: 58,97 → 62,04 → 63,32 = +4,4 điểm**
 > *(tên lớp trần → 1 mẫu câu → 80 mẫu câu)*
 
@@ -183,7 +186,7 @@ Tám mục bám **ba câu hỏi nghiên cứu**: 01–02 là nền chung, **CH1*
 
 ![fig11_muc1_so_paper](figures/fig11_muc1_so_paper.png) — **hai ô cạnh nhau: Zero-shot và Linear probe**, mỗi ô 8 tập xếp dọc. **Chấm cam đặc = nhóm, vòng rỗng đen = bài báo**, khoảng cách giữa hai ký hiệu chính là chênh, bên cạnh ghi sẵn số nhóm và độ chênh. **Hình không có vạch ±1 điểm, cũng không có biểu đồ prompt chèn góc** — con số 22/25 và chặng prompt đọc từ bảng trên slide (chặng prompt có hình riêng ở **ô 2 của `fig35`**).
 
-> **Lời nói (~45 giây):** "Kết quả mức một: hai mươi hai trên hai mươi lăm ô lệch không quá một điểm — trên hình là chấm cam gần như nằm trùng vòng rỗng của bài báo. Zero-shot ImageNet trên năm mươi nghìn ảnh, nhóm được sáu mươi ba phẩy ba hai, bài báo báo sáu mươi ba phẩy hai. Linear probe CIFAR một trăm khớp tới chữ số thập phân. Độ bền và truy hồi với mô hình lớn cũng đúng số. Còn chặng tăng nhờ cách viết câu nhắc, đọc ở bảng: tên lớp trần năm mươi tám phẩy chín bảy, thêm một mẫu câu lên sáu mươi hai, gộp tám mươi mẫu câu lên sáu mươi ba phẩy ba hai — đúng mức gần năm phần trăm mà bài báo mô tả."
+> **Lời nói (~45 giây):** "Kết quả mức một: hai mươi hai trên hai mươi lăm ô lệch không quá một điểm. Mỗi ô là một mô hình, trên một tập, với một thước đo; nhóm đếm được hai mươi lăm ô như vậy. Trên hình là chấm cam gần như nằm trùng vòng rỗng của bài báo. Zero-shot ImageNet trên năm mươi nghìn ảnh, nhóm được sáu mươi ba phẩy ba hai, bài báo báo sáu mươi ba phẩy hai. Linear probe — tức đóng băng CLIP rồi chỉ huấn luyện một lớp phân loại đặt lên trên — trên CIFAR một trăm khớp tới chữ số thập phân. Độ bền và truy hồi với mô hình lớn cũng đúng số. Còn chặng tăng nhờ cách viết câu nhắc, đọc ở bảng: tên lớp trần năm mươi tám phẩy chín bảy, thêm một mẫu câu lên sáu mươi hai, gộp tám mươi mẫu câu lên sáu mươi ba phẩy ba hai — đúng mức gần năm phần trăm mà bài báo mô tả."
 
 ---
 
@@ -248,6 +251,8 @@ Tám mục bám **ba câu hỏi nghiên cứu**: 01–02 là nền chung, **CH1*
 >
 > **IU X-ray 3.426 cặp — nhỏ hơn WIT 117.000 lần**
 > **batch 32 · 30 epoch · mọi ô như nhau · mức ngẫu nhiên: AUC 50, P@10 12,5**
+>
+> ***AUC**: 50 = đoán mò, 100 = xếp hạng hoàn hảo. **P@10**: gõ một câu, máy trả về 10 ảnh — bao nhiêu ảnh trong đó đúng.*
 
 **Biểu đồ:** `fig39_pipeline_clip`
 
@@ -255,7 +260,7 @@ Tám mục bám **ba câu hỏi nghiên cứu**: 01–02 là nền chung, **CH1*
 
 $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVert\mathbf{u}_j\rVert}\cdot\frac{1}{\tau} \qquad \mathcal{L} = \lambda\,\mathcal{L}^{(v\to u)} + (1-\lambda)\,\mathcal{L}^{(u\to v)}$$
 
-> **Lời nói (~45 giây):** "Câu hỏi hai: những thứ CLIP bỏ có thật sự thừa không? Nhóm không trả lời bằng lời mà biến từng chỗ giản lược thành một công tắc trong mã của mình, rồi bật tắt trên cùng một tập. Trên sơ đồ, bốn công tắc nằm ở bốn chỗ: phép chiếu phi tuyến thành tuyến tính, nhiệt độ cố định thành học được, trọng số hai chiều từ không bảy mươi lăm về một nửa, và bỏ khởi tạo sẵn cùng gần hết tăng cường ảnh. Dữ liệu là ba nghìn bốn trăm hai mươi sáu cặp ảnh X-quang và báo cáo, nhỏ hơn tập gốc của CLIP khoảng một trăm mười bảy nghìn lần. Mọi ô giữ nguyên batch và số epoch nên so trực tiếp được với nhau."
+> **Lời nói (~45 giây):** "Câu hỏi hai: những thứ CLIP bỏ có thật sự thừa không? Nhóm không trả lời bằng lời mà biến từng chỗ giản lược thành một công tắc trong mã của mình, rồi bật tắt trên cùng một tập. Trên sơ đồ, bốn công tắc nằm ở bốn chỗ: phép chiếu phi tuyến thành tuyến tính, nhiệt độ cố định thành học được, trọng số hai chiều từ không bảy mươi lăm về một nửa, và bỏ khởi tạo sẵn cùng gần hết tăng cường ảnh. Dữ liệu là ba nghìn bốn trăm hai mươi sáu cặp ảnh X-quang và báo cáo, nhỏ hơn tập gốc của CLIP khoảng một trăm mười bảy nghìn lần. Mọi ô giữ nguyên batch và số epoch nên so trực tiếp được với nhau. Hai thước đo dùng suốt phần sau: AUC, trong đó năm mươi là đoán mò; và P@10, tức gõ một câu rồi xem trong mười ảnh máy trả về có mấy ảnh đúng."
 
 ---
 
@@ -294,16 +299,16 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 >
 > | | công thức ConVIRT | công thức CLIP |
 > |---|---|---|
-> | **backbone ConVIRT** | 61,7 ± 7,2 | 61,1 ± 5,5 |
-> | **backbone CLIP** | 60,2 ± 13,2 | **49,9 ± 3,9** |
+> | **kiến trúc ConVIRT** *(ResNet-50)* | 61,7 ± 7,2 | 61,1 ± 5,5 |
+> | **kiến trúc CLIP** *(ViT-B)* | 60,2 ± 13,2 | **49,9 ± 3,9** |
 >
 > - Đổi **kiến trúc**: −1,5 điểm — nhỏ hơn chính độ lệch chuẩn
-> - Đổi **công thức** trên backbone CLIP: −10,3 → **ViT đói dữ liệu hơn ResNet**
+> - Đổi **công thức** trên kiến trúc CLIP: −10,3 → **ViT đói dữ liệu hơn ResNet**
 > - Ô **+ trọng số OpenAI: 46,7 — thấp nhất bảng**, zero-shot 34,7 *(dự đoán của nhóm sai)*
 
 **Biểu đồ — `fig37_matran_2x2`:** ma trận 2×2 tô màu theo điểm (xanh cao → đỏ thấp), bốn ô ghi số cỡ lớn, **ô dưới-phải đỏ đậm nhất**. **Bên phải, trong cùng hình đó**, là ô đối chứng **+ trọng số OpenAI: 46,7 ± 15,5** kèm ghi chú đỏ “thấp nhất bảng, zero-shot 34,7 — dưới ngẫu nhiên”. Hình loss **là một ảnh riêng, phải chèn thêm**: `fig10_loss_muc3` — đáy **3,3578 ở epoch 7** rồi phình lên **4,1017** ở epoch 30, có vạch mức ngẫu nhiên log 32 = 3,466.
 
-> **Lời nói (~57 giây):** "Kết luận vừa rồi chỉ đúng với backbone của ConVIRT, nên nhóm bổ sung ô còn thiếu: chạy đúng kiến trúc CLIP trên cùng ba nghìn bốn trăm cặp, thành thiết kế hai nhân hai. Thí nghiệm này không có trong cả hai bài báo, và dự đoán được ghi trước khi chấm. Đọc theo hàng: đổi kiến trúc gần như không đổi gì, chênh còn nhỏ hơn độ lệch chuẩn. Đọc theo cột: đổi công thức thì tụt, và trên backbone CLIP tụt nặng hơn hẳn — ô đỏ dưới bên phải — nghĩa là ViT đói dữ liệu hơn ResNet, điều không có trong cả hai bài báo. Còn ô cuối, nạp trọng số OpenAI, thì dự đoán của nhóm sai: nó thấp nhất bảng, zero-shot ba mươi bốn, dưới mức đoán ngẫu nhiên. Hình loss bên cạnh cho biết vì sao: tốt nhất ở epoch bảy rồi phình lên tới cuối. Lịch ba mươi epoch trên dữ liệu nhỏ phá phần căn chỉnh sẵn có nhanh hơn là học được cái mới. Trọng số tốt không miễn nhiễm. Cách bảo vệ nó là phần của Nguyệt."
+> **Lời nói (~57 giây):** "Kết luận vừa rồi chỉ đúng với kiến trúc ảnh của ConVIRT, nên nhóm bổ sung ô còn thiếu: chạy đúng kiến trúc CLIP trên cùng ba nghìn bốn trăm cặp, thành thiết kế hai nhân hai. Thí nghiệm này không có trong cả hai bài báo, và dự đoán được ghi trước khi chấm. Đọc theo hàng: đổi kiến trúc gần như không đổi gì, chênh còn nhỏ hơn độ lệch chuẩn. Đọc theo cột: đổi công thức thì tụt, và trên kiến trúc CLIP tụt nặng hơn hẳn — ô đỏ dưới bên phải — nghĩa là ViT đói dữ liệu hơn ResNet, điều không có trong cả hai bài báo. Còn ô cuối, nạp trọng số OpenAI, thì dự đoán của nhóm sai: nó thấp nhất bảng, zero-shot ba mươi bốn, dưới mức đoán ngẫu nhiên. Hình loss bên cạnh cho biết vì sao: tốt nhất ở epoch bảy rồi phình lên tới cuối. Lịch ba mươi epoch trên dữ liệu nhỏ phá phần căn chỉnh sẵn có nhanh hơn là học được cái mới. Trọng số tốt không miễn nhiễm. Cách bảo vệ nó là phần của Nguyệt."
 
 ---
 
@@ -425,7 +430,7 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 >
 > ### Đóng góp  *(cột trái)*
 >
-> - **CH1 — Trọng số công bố cho đúng số bài báo:** 22/25 ô lệch **≤ 1 điểm**. Ô MNIST lệch thì dấu vết chỉ về **phía bài báo** (OpenCLIP đo độc lập cũng 79,2).
+> - **CH1 — Trọng số công bố cho đúng số bài báo:** 22/25 ô so sánh lệch **≤ 1 điểm**. Ô MNIST lệch thì dấu vết chỉ về **phía bài báo** (OpenCLIP đo độc lập cũng 79,2).
 > - **CH2 — Mất 400 triệu cặp thì chỗ giản lược nào cũng phải trả giá.** Thiết kế **2×2** *(không có trong cả hai bài báo)* chỉ ra giá nằm ở **công thức**: đổi công thức **−10,3**, đổi kiến trúc chỉ **−1,5**.
 > - **CH3 — Hệ ba loss được cả hai bên:** zero-shot X-quang **40,3 → 84,3** (ConVIRT 78,9), ảnh thường vẫn **84,4** so với 84,9. **Một** mô hình, không thêm lớp nào.
 >
