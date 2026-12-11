@@ -319,14 +319,14 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 >
 > # **Tinh chỉnh** thẳng: ảnh thường **84,9 → 24,0** (còn 28%)
 >
-> *Tinh chỉnh = lấy mô hình CLIP đã huấn luyện xong, cho học tiếp trên ảnh X-quang. Nó học miền mới bằng cách **ghi đè** lên cái đã biết — nên được cái này thì mất cái kia.*
+> ***Tinh chỉnh** (fine-tune) = lấy CLIP đã huấn luyện xong, cho học thêm trên ảnh X-quang bằng **chính loss cũ**, **cập nhật toàn bộ trọng số** của cả hai nhánh. Không thêm lớp nào, không dùng nhãn lớp. Nó học miền mới bằng cách **ghi đè** lên cái đã biết — nên được cái này thì mất cái kia.*
 >
 > ### Vậy CLIP gốc thấp thế, nó hơn ConVIRT ở chỗ nào?
 >
 > | CLIP mua được gì bằng 400 triệu cặp web | Số của nhóm đo |
 > |---|---|
 > | **Một** mô hình chấm **mọi tập chỉ bằng đổi câu**, không cần một nhãn nào | zero-shot ImageNet **63,3** (ViT-B/32) — đúng bằng bài báo |
-> | **Bền** khi đổi phân phối ảnh | ImageNet-A **77,5** (nhóm đo, ViT-L/14@336px) so với **2,7** của ResNet-101 có giám sát (số bài báo) |
+> | **Bền** khi ảnh test khác ảnh đã học — tranh vẽ, phác thảo, ảnh chụp khó | ImageNet-A: nhóm đo **77,5**, ResNet-101 có giám sát chỉ **2,7** *(cùng 76,2 trên ImageNet gốc)* |
 > | Khác biệt nằm ở **dữ liệu**, không ở kiến trúc | ConVIRT cùng kiểu hai encoder nhưng học trên X-quang → bản nhóm huấn luyện: ảnh thường ***không làm được***. Slide 10: đổi kiến trúc chỉ **−1,5 điểm** |
 >
 > **Câu hỏi 3: thêm miền X-quang mà KHÔNG mất cái phổ quát — được không?**
@@ -337,7 +337,7 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 
 ![fig38_vi_sao_cai_tien](figures/fig38_vi_sao_cai_tien.png) — hai bảng cạnh nhau, **không dùng mũi tên**: chênh lệch đọc bằng nhãn chữ và vạch mốc xám đặt ngang mức trước khi tinh chỉnh. Bảng trái: hai cột zero-shot của CLIP gốc nằm **dưới** vạch đứt đỏ “đoán ngẫu nhiên 50”. Bảng phải: hai cặp cột xám/màu — X-quang **lên** 40,3 → 80,3 (cột xanh), ảnh thường **tụt** 84,9 → 24,0 (cột đỏ). **Trên hình chỉ có giá trị thật của từng cột** — không số chênh, không phần trăm, không mũi tên; những thứ đó để người nói đọc ra, slide chỉ cần cho thấy hai chiều ngược nhau.
 
-> **Lời nói (~45 giây):** "Phần của em bắt đầu từ hai hạn chế vừa lộ ra. CLIP gốc chấm ảnh X-quang được bốn mươi phẩy ba, nằm dưới mức đoán ngẫu nhiên là năm mươi — tức nó xếp hạng ngược. Cách chữa hiển nhiên là tinh chỉnh, và X-quang lên tám mươi phẩy ba thật, nhưng ảnh thường tụt từ tám mươi tư phẩy chín xuống hai mươi tư, vì học tiếp là ghi đè lên cái đã biết. Xin nói rõ một điều kẻo hiểu nhầm: CLIP không hơn ConVIRT ở kiến trúc. Kiến trúc hai bên gần như nhau, và slide mười của Toại cho thấy đổi kiến trúc chỉ mất một phẩy năm điểm. Khác biệt nằm ở dữ liệu: ConVIRT học trên X-quang nên bản nhóm huấn luyện không làm được ảnh thường, còn CLIP học bốn trăm triệu cặp web nên một mô hình chấm được mọi tập chỉ bằng đổi câu, và bền hơn hẳn khi đổi phân phối. Nên câu hỏi ba là: thêm X-quang mà không mất cái phổ quát, được không?"
+> **Lời nói (~45 giây):** "Phần của em bắt đầu từ hai hạn chế vừa lộ ra. CLIP gốc chấm X-quang được bốn mươi phẩy ba, dưới mức đoán ngẫu nhiên năm mươi — nó xếp hạng ngược. Tinh chỉnh thì X-quang lên tám mươi phẩy ba thật, nhưng ảnh thường tụt từ tám mươi tư phẩy chín xuống hai mươi tư, vì tinh chỉnh ghi đè lên chính trọng số đang giữ năng lực cũ. Xin nói rõ: CLIP không hơn ConVIRT ở kiến trúc — slide mười cho thấy đổi kiến trúc chỉ mất một phẩy năm điểm. Khác biệt ở dữ liệu. Bốn trăm triệu cặp web mua được hai thứ trong bảng: một mô hình chấm mọi tập chỉ bằng đổi câu, và bền khi ảnh test khác ảnh đã học — bảy mươi bảy phẩy năm so với hai phẩy bảy. Nên câu hỏi ba: thêm X-quang mà không mất cái phổ quát, được không?"
 
 ---
 
