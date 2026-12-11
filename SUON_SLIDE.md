@@ -6,9 +6,9 @@
 
 | Người | Slide | Phần | Phút |
 |---|---|---|---|
-| **Nha** | 1–6 | Đặt vấn đề, ba mức tái lập, mức 1 | 3,50 |
-| **Toại** | 7–10 | MNIST và mức 3 (gồm thiết kế 2×2) | 3,25 |
-| **Nguyệt** | 11–15 | Hệ cải tiến và kết luận | 3,25 |
+| **Nha** | 1–6 | Bối cảnh, phương pháp kiểm chứng, kết quả CH1 | 3,40 |
+| **Toại** | 7–10 | Ngoại lệ của CH1, toàn bộ CH2 (gồm thiết kế 2×2) | 3,25 |
+| **Nguyệt** | 11–15 | CH3: động cơ, phương pháp, kết quả, kết luận | 3,35 |
 | *Nguyệt* | *demo* | *Hai mô hình cạnh nhau + Q&A* | *5,00* |
 
 **Câu chuyển:** Nha → Toại cuối slide 6 (*"Hai mươi hai trên hai mươi lăm ô khớp. Ô không khớp và phần kiểm thuật toán là của Toại."*); Toại → Nguyệt cuối slide 10 (*"Trọng số tốt không miễn nhiễm. Cách bảo vệ nó là phần của Nguyệt."*).
@@ -29,13 +29,14 @@ Mỗi slide có ba phần, **không trộn lẫn**:
 4. **Tối đa 6 dòng chữ một slide**, mỗi dòng ngắn. Số quan trọng để **cỡ lớn**, không nhét vào câu.
 5. **Mỗi con số ghi kèm mô hình, tập và thước đo.** Không đặt AUC cạnh top-1 mà không nói rõ; không đặt 63,32 của ViT-B/32 cạnh 76,2 của ViT-L/14@336px.
 
-## Hình: 15 hình, đã vẽ đủ
+## Hình: 13 hình trên slide chính + `fig32` ở slide dự phòng D14
 
 | Slide | Hình | Tình trạng |
 |---|---|---|
 | 3 · 12 | `fig1_quy_trinh_tai_lap_clip` · `fig33_pipeline_he_chon` | có sẵn |
 | **4** | `fig40_bon_lop_kiem_chung` — bốn lớp kiểm chứng + lỗi từng lớp bắt được | **vẽ 11/12** |
-| 5 · 6 · 9 · 13 · 14 · 15 | `fig11_muc1_so_paper` · `fig35_tai_lap_so_paper` *(chỉ dùng ô 3)* · `fig14_muc3_ketqua` · `fig31_danh_doi_clip` · `fig34_vi_sao_tung_thanh_phan` · `fig32_he_chon_so_clip_goc` | có sẵn |
+| 5 · 6 · 9 · 13 · 14 | `fig11_muc1_so_paper` · `fig35_tai_lap_so_paper` *(chỉ dùng ô 3)* · `fig14_muc3_ketqua` · `fig31_danh_doi_clip` · `fig34_vi_sao_tung_thanh_phan` | có sẵn |
+| **15** | — | slide kết luận **để chữ**; `fig32_he_chon_so_clip_goc` chuyển xuống **D14** |
 | **7** | `fig36_mnist_bien_the` — cột 10 cách đo MNIST + vạch 88,3 | **vẽ 7/12** |
 | **10** | `fig37_matran_2x2` — ma trận 2×2 tô màu theo điểm, **cộng ảnh thứ hai `fig10_loss_muc3`** | **vẽ 7/12** |
 | **11** | `fig38_vi_sao_cai_tien` — hai hạn chế kéo ngược nhau | **vẽ 7/12** |
@@ -47,7 +48,7 @@ Năm hình cuối vẽ bằng `figures/make_figures.py` (`fig36_mnist_bien_the()
 
 ---
 
-# PHẦN 1 — NHA: đặt vấn đề và mức 1 (slide 1–6)
+# PHẦN 1 — NHA: đặt vấn đề, phương pháp và CH1 (slide 1–6)
 
 ## Slide 1. Bìa · Nha · 0,30 phút
 
@@ -85,29 +86,29 @@ Dòng cuối, chữ nhỏ: **link GitHub** của repo nộp bài.
 
 | | |
 |---|---|
-| **01** | *Ba rào cản và ba mức tái lập* |
-| **02** | *Kiểm chứng cài đặt trước khi tin số* |
-| **03** | *Mức 1: trọng số công bố so với bài báo* |
-| **04** | *MNIST: một ô không khớp* |
+| **01** | *Bối cảnh — ba rào cản, ba mức tái lập* |
+| **02** | *Phương pháp — bốn lớp kiểm chứng cài đặt* |
+| **03** | *CH1 · Kết quả — trọng số công bố so với bài báo* |
+| **04** | *CH1 · Ngoại lệ — ô MNIST không khớp* |
 
 **Chữ trên slide — cột phải:**
 
 | | |
 |---|---|
-| **05** | *Mức 3: bốn công tắc trên 3.426 cặp* |
-| **06** | *Thiết kế 2×2: kiến trúc hay công thức?* |
-| **07** | *Hệ cải tiến của nhóm* |
-| **08** | *Kết luận, hạn chế và demo* |
+| **05** | *CH2 · Phương pháp — bốn công tắc trên 3.426 cặp* |
+| **06** | *CH2 · Kết quả — kiến trúc hay công thức?* |
+| **07** | *CH3 — hệ cải tiến của nhóm* |
+| **08** | *Kết luận, đóng góp, hạn chế và demo* |
 
-Tám mục chính là **ba câu hỏi nghiên cứu**: **CH1** là 01–03 (Nha), **CH2** là 04–06 (Toại), **CH3** là 07–08 (Nguyệt). Nếu muốn, ghi tên người bằng chữ nhỏ cuối mỗi dòng; bỏ đi thì giống bản ConVIRT hoàn toàn.
+Tám mục bám **ba câu hỏi nghiên cứu**: 01–02 là nền chung, **CH1** là 03–04, **CH2** là 05–06, **CH3** là 07, và 08 khép lại cả ba. Ranh giới người nói **lệch một mục** so với ranh giới câu hỏi: Nha nói 01–03, Toại nói 04–06 (mục 04 vẫn thuộc CH1), Nguyệt nói 07–08. Nếu muốn, ghi tên người bằng chữ nhỏ cuối mỗi dòng; bỏ đi thì giống bản ConVIRT hoàn toàn.
 
 **Biểu đồ:** không có — giữ nền và kiểu gạch đứt y hệt slide mục lục của bản ConVIRT.
 
-> **Lời nói (~15 giây):** "Báo cáo gồm tám mục, đi theo ba câu hỏi. Ba mục đầu trả lời câu một: trọng số đã công bố có cho đúng số của bài báo không — phần em. Ba mục tiếp theo trả lời câu hai: những chỗ CLIP giản lược có còn ổn khi không còn bốn trăm triệu cặp — phần Toại. Hai mục cuối là câu ba: từ những hạn chế lộ ra, nhóm cải tiến được gì — phần Nguyệt, kèm demo cuối buổi."
+> **Lời nói (~15 giây):** "Tám mục, bám ba câu hỏi. Hai mục đầu là nền: ba rào cản khiến bài báo này không tái lập được theo cách thường, và cách nhóm tự kiểm cài đặt. Mục ba và bốn trả lời câu một. Mục năm, sáu là câu hai. Mục bảy là câu ba — cải tiến của nhóm. Mục tám khép lại cả ba, rồi tới demo."
 
 ---
 
-## Slide 3. Ba rào cản, nên nhóm đổi câu hỏi · Nha · 0,90 phút
+## Slide 3. Bối cảnh — ba rào cản, nên nhóm chia thành ba mức · Nha · 0,80 phút
 
 **Chữ trên slide:**
 
@@ -131,11 +132,11 @@ Tám mục chính là **ba câu hỏi nghiên cứu**: **CH1** là 01–03 (Nha)
 
 ![fig1_quy_trinh_tai_lap_clip](figures/fig1_quy_trinh_tai_lap_clip.png) — **ba làn ngang: Mức 1 · Mức 3 · Cải tiến**, mỗi làn đọc từ trái sang theo ba cột **Dữ liệu → Huấn luyện → Đánh giá**. **Trên hình không có làn mức 2** — đúng với việc nhóm bỏ nó, nên khi nói tới mức 2 thì chỉ vào bảng, đừng chỉ vào hình. Hộp **nét đứt xám** là phần nhóm không tự chạy: WIT 400 triệu cặp và 592 V100 × 18 ngày.
 
-> **Lời nói (~54 giây):** "Xin nói ngay điều kiện: bài báo này không tái lập được theo cách thông thường. Tập dữ liệu bốn trăm triệu cặp không được công bố. Kho mã của OpenAI chỉ có phần suy luận, không có mã huấn luyện. Và chi phí gốc là năm trăm chín mươi hai GPU trong mười tám ngày, còn nhóm có một CPU và một GPU cá nhân. Nhóm coi đây là tiền đề của đề tài chứ không phải lý do dừng, nên đổi câu hỏi thành: phần nào kiểm được bằng tài nguyên thật. Mức một kiểm kết quả đã công bố, chạy đủ chín trên chín mô hình. Mức ba kiểm thuật toán, mười bảy mô hình. Mức hai nhóm cố ý không làm, và đây là quyết định phương pháp chứ không phải thiếu máy: chính bài báo cho thấy ResNet-50 trên mười lăm triệu ảnh chỉ được ba mươi mốt phần trăm, mà một con số thấp như vậy không phân biệt được phương pháp sai với dữ liệu chưa đủ."
+> **Lời nói (~54 giây):** "Xin nói ngay điều kiện: bài báo này không tái lập được theo cách thông thường. Tập dữ liệu bốn trăm triệu cặp không được công bố. Kho mã của OpenAI chỉ có phần suy luận, không có mã huấn luyện. Chi phí gốc là năm trăm chín mươi hai GPU mười tám ngày; nhóm có một CPU và một GPU cá nhân. Đây là tiền đề của đề tài chứ không phải lý do dừng, nên nhóm đổi câu hỏi: phần nào kiểm được bằng tài nguyên thật. Mức một kiểm kết quả đã công bố, chạy đủ chín trên chín mô hình. Mức ba kiểm thuật toán, mười bảy mô hình. Mức hai nhóm cố ý không làm, và đây là quyết định phương pháp chứ không phải thiếu máy: chính bài báo cho thấy ResNet-50 trên mười lăm triệu ảnh chỉ được ba mươi mốt phần trăm, mà một con số thấp như vậy không phân biệt được phương pháp sai với dữ liệu chưa đủ."
 
 ---
 
-## Slide 4. Kiểm chứng cài đặt trước khi tin số · Nha · 0,70 phút
+## Slide 4. Phương pháp — bốn lớp kiểm chứng trước khi tin số · Nha · 0,70 phút
 
 **Chữ trên slide:**
 
@@ -160,7 +161,7 @@ Tám mục chính là **ba câu hỏi nghiên cứu**: **CH1** là 01–03 (Nha)
 
 ---
 
-## Slide 5. 22 trên 25 ô lệch không quá 1 điểm · Nha · 0,75 phút
+## Slide 5. CH1 · Kết quả — 22 trên 25 ô lệch không quá 1 điểm · Nha · 0,75 phút
 
 **Chữ trên slide:**
 
@@ -184,7 +185,7 @@ Tám mục chính là **ba câu hỏi nghiên cứu**: **CH1** là 01–03 (Nha)
 
 ---
 
-## Slide 6. Mệnh đề mạnh nhất của bài báo tái lập sạch · Nha · 0,60 phút
+## Slide 6. CH1 · Kết quả — mệnh đề mạnh nhất của bài báo tái lập sạch · Nha · 0,60 phút
 
 **Chữ trên slide:**
 
@@ -205,9 +206,9 @@ Tám mục chính là **ba câu hỏi nghiên cứu**: **CH1** là 01–03 (Nha)
 
 ---
 
-# PHẦN 2 — TOẠI: MNIST và mức 3 (slide 7–10)
+# PHẦN 2 — TOẠI: ngoại lệ của CH1 và toàn bộ CH2 (slide 7–10)
 
-## Slide 7. Một ô không khớp, truy được không nằm ở phía nhóm · Toại · 0,75 phút
+## Slide 7. CH1 · Ngoại lệ — ô không khớp duy nhất, truy về phía bài báo · Toại · 0,75 phút
 
 **Chữ trên slide:**
 
@@ -230,7 +231,7 @@ Tám mục chính là **ba câu hỏi nghiên cứu**: **CH1** là 01–03 (Nha)
 
 ---
 
-## Slide 8. Bốn chỗ giản lược thành bốn công tắc · Toại · 0,75 phút
+## Slide 8. CH2 · Phương pháp — bốn chỗ giản lược thành bốn công tắc · Toại · 0,75 phút
 
 **Chữ trên slide:**
 
@@ -256,7 +257,7 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 
 ---
 
-## Slide 9. Mất quy mô thì từng chỗ giản lược đều phải trả giá · Toại · 0,75 phút
+## Slide 9. CH2 · Kết quả — mất quy mô thì mỗi chỗ giản lược đều phải trả giá · Toại · 0,75 phút
 
 **Chữ trên slide:**
 
@@ -281,7 +282,7 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 
 ---
 
-## Slide 10. Thiết kế 2×2: lỗi ở công thức, không ở kiến trúc · Toại · 1,00 phút
+## Slide 10. CH2 · Thí nghiệm bổ sung — lỗi ở công thức, không ở kiến trúc · Toại · 1,00 phút
 
 **Chữ trên slide:**
 
@@ -304,9 +305,9 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 
 ---
 
-# PHẦN 3 — NGUYỆT: hệ cải tiến và kết luận (slide 11–15)
+# PHẦN 3 — NGUYỆT: CH3 và kết luận (slide 11–15)
 
-## Slide 11. Vì sao nhóm đi làm cải tiến · Nguyệt · 0,75 phút
+## Slide 11. CH3 · Động cơ — hai hạn chế lộ ra, kéo ngược nhau · Nguyệt · 0,75 phút
 
 **Chữ trên slide:**
 
@@ -338,7 +339,7 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 
 ---
 
-## Slide 12. Cải tiến: ba loss trong một lượt huấn luyện · Nguyệt · 0,65 phút
+## Slide 12. CH3 · Phương pháp — ba loss trong một lượt huấn luyện · Nguyệt · 0,65 phút
 
 **Chữ trên slide:**
 
@@ -364,7 +365,7 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 
 ---
 
-## Slide 13. +44,0 điểm X-quang mà chỉ hụt 0,5 điểm ảnh thường · Nguyệt · 0,60 phút
+## Slide 13. CH3 · Kết quả — +44,0 điểm X-quang, chỉ hụt 0,5 điểm ảnh thường · Nguyệt · 0,60 phút
 
 **Chữ trên slide:**
 
@@ -387,7 +388,7 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 
 ---
 
-## Slide 14. Bỏ thử từng thành phần: cái nào cũng cần · Nguyệt · 0,50 phút
+## Slide 14. CH3 · Kiểm chứng — bỏ thử từng thành phần, cái nào cũng cần · Nguyệt · 0,50 phút
 
 **Chữ trên slide:**
 
@@ -410,7 +411,7 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 
 ---
 
-## Slide 15. Ba câu hỏi, ba câu trả lời · Nguyệt · 0,75 phút
+## Slide 15. Kết luận — ba câu trả lời, đóng góp và hạn chế · Nguyệt · 0,85 phút
 
 **Chữ trên slide:**
 
@@ -420,17 +421,21 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 > | **CH2** giản lược còn ổn khi mất quy mô? | **Không** — và giá nằm ở **công thức**, không ở kiến trúc |
 > | **CH3** cải tiến được gì? | **+44,0 điểm X-quang, giữ 99,4% ảnh thường, 1 mô hình** |
 >
+> ### Đóng góp
+>
+> - **Thiết kế 2×2** kiến trúc × công thức — **không có trong cả CLIP lẫn ConVIRT**, dự đoán ghi trước khi chấm
+> - **Hệ ba loss**: zero-shot X-quang từ **dưới mức ngẫu nhiên** lên **vượt ConVIRT**, trong **một** mô hình
+> - **Bài học phương pháp:** 3 trong 4 lỗi tìm được đều **không ném ra lỗi** — tái lập chủ yếu là đi kiểm chính mình
+>
 > ### Hạn chế
 >
 > - Không huấn luyện lại CLIP — mức 3 chỉ tái lập **thuật toán**
 > - Không dùng MIMIC-CXR (IU nhỏ hơn ~65 lần) → **mọi so sánh với ConVIRT là trên cùng IU X-ray**
 > - Không có probe ImageNet · 3 seed · ảnh web chưng cất lấy từ test Flickr30k/COCO
 
-**Biểu đồ:** `fig32_he_chon_so_clip_goc`
+**Biểu đồ:** **không có — slide kết luận để chữ.** Ba khối (ba câu trả lời · đóng góp · hạn chế) đã kín slide, và người nghe lúc này cần câu chốt chứ không cần thêm số. Hình tổng `fig32_he_chon_so_clip_goc` (ba ô, đủ 10 thước đo) chuyển xuống **slide dự phòng D14**, mở khi bị hỏi số đầy đủ.
 
-![fig32_he_chon_so_clip_goc](figures/fig32_he_chon_so_clip_goc.png) — **ba ô, đủ 10 thước đo**: X-quang AUC (3), X-quang P@10 (2), ảnh thường (4 tập + TB 4 tập). **Chỉ hệ được chọn là cột (cam); CLIP gốc là vạch đứt xám và ConVIRT là vạch đứt xanh — cả hai đều là vạch, không phải cột.** Năm thước đo X-quang ở hai ô trái: cột cam vọt lên hẳn trên vạch xám. Ô phải: cột cam gần sát vạch xám — tóm cả báo cáo trong một hình.
-
-> **Lời nói (~45 giây):** "Ba câu hỏi đều có câu trả lời. Câu một: trọng số công bố cho đúng số của bài báo ở hai mươi hai trên hai mươi lăm ô, với một ngoại lệ truy được về phía bài báo chứ không phải phía nhóm. Câu hai: mệnh đề CLIP là ConVIRT giản lược đúng, nhưng là mệnh đề có điều kiện, và điều kiện là bốn trăm triệu cặp; ở quy mô nhỏ thì giá phải trả nằm ở công thức huấn luyện chứ không ở kiến trúc. Câu ba: nhóm đưa zero-shot X-quang từ dưới mức ngẫu nhiên lên vượt ConVIRT trong khi giữ chín mươi chín phần trăm năng lực ảnh thường. Hạn chế lớn nhất: nhóm không huấn luyện lại CLIP, và không dùng được MIMIC-CXR nên IU X-ray nhỏ hơn khoảng sáu mươi lăm lần, vì vậy mọi so sánh với ConVIRT là trên cùng tập IU. Xin mời xem demo."
+> **Lời nói (~51 giây):** "Ba câu hỏi đều có câu trả lời. Câu một: trọng số công bố cho đúng số bài báo ở hai mươi hai trên hai mươi lăm ô, ngoại lệ duy nhất truy được về phía bài báo chứ không phải phía nhóm. Câu hai: mệnh đề CLIP là ConVIRT giản lược thì đúng, nhưng có điều kiện, và điều kiện là bốn trăm triệu cặp; mất quy mô thì giá phải trả nằm ở công thức, không ở kiến trúc. Câu ba: zero-shot X-quang từ dưới mức ngẫu nhiên lên vượt ConVIRT, giữ chín mươi chín phần trăm ảnh thường, trong một mô hình. Ba đóng góp: thiết kế hai nhân hai không có trong cả hai bài báo; hệ ba loss; và bài học phương pháp — ba trong bốn lỗi nhóm tìm được đều không ném ra lỗi nào, nên tái lập chủ yếu là đi kiểm chính mình. Hạn chế lớn nhất: không huấn luyện lại CLIP, và không dùng được MIMIC-CXR nên mọi so sánh với ConVIRT đều trên cùng tập IU. Xin mời xem demo."
 
 ---
 
@@ -465,6 +470,7 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 | **D11** | `fig23_tuong_phan_clip` — ma trận N×N 4×4, công thức loss đối xứng, τ học được, N = 32.768 so với N = 32 của ConVIRT | "loss tương phản cụ thể tính thế nào" |
 | **D12** | **Vì sao CLIP vẫn là đóng góp lớn** — nội dung đầy đủ ở ngay dưới bảng này | "CLIP chỉ hơn ConVIRT ở dữ liệu thì bài báo có ý nghĩa gì" · "sao không dùng thẳng ConVIRT" |
 | **D13** | **Chưng cất là gì, vì sao ×100** — nội dung đầy đủ ở ngay dưới bảng này | "chưng cất nghĩa là sao" · "sao chọn một trăm" · "có cách chống quên nào khác không" |
+| **D14** | `fig32_he_chon_so_clip_goc` — đủ 10 thước đo của hệ cải tiến: X-quang AUC (3), X-quang P@10 (2), ảnh thường (4 tập + TB); cột cam = hệ được chọn, vạch đứt xám = CLIP gốc, vạch đứt xanh = ConVIRT | "cho xem toàn bộ số của hệ cải tiến" · "ngoài RSNA ra thì sao" |
 
 ---
 
