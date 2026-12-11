@@ -29,7 +29,9 @@ Mỗi slide có ba phần, **không trộn lẫn**:
 4. **Tối đa 6 dòng chữ một slide**, mỗi dòng ngắn. Số quan trọng để **cỡ lớn**, không nhét vào câu.
 5. **Mỗi con số ghi kèm mô hình, tập và thước đo.** Không đặt AUC cạnh top-1 mà không nói rõ; không đặt 63,32 của ViT-B/32 cạnh 76,2 của ViT-L/14@336px.
 
-## Hình: 13 hình trên slide chính + `fig32` ở slide dự phòng D14
+## Hình: 13 hình trên slide chính + 8 hình ở slide dự phòng
+
+Tám hình của slide dự phòng (`fig10_loss_muc3` · `fig13_fewshot` · `fig17_wiseft` · `fig23_tuong_phan_clip` · `fig32_he_chon_so_clip_goc` · `fig12_co_mo_hinh` · `fig6_imagenet_prompt` · `fig9_phu_dinh`) **đều đã vẽ sẵn** — xem bảng D1–D17 ở cuối file.
 
 | Slide | Hình | Tình trạng |
 |---|---|---|
@@ -478,22 +480,27 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 
 # Slide dự phòng (đặt sau slide 15, không trình bày)
 
-| # | Nội dung | Mở khi bị hỏi |
-|---|---|---|
-| **D1** | Phụ lục A.1 + A.3 đầy đủ: 8 tập zero-shot, 6 tập probe kèm C chọn được | "số đầy đủ đâu" |
-| **D2** | **Mục 2.7 — mọi thay đổi thiết lập kèm ràng buộc tài nguyên** (9 dòng) | "sao không chạy probe ImageNet / sao chỉ 7 tập" — **quan trọng nhất**, vì đề cho phép đổi settings theo tài nguyên |
-| **D3** | Phụ lục B đầy đủ — 10 cách đo MNIST trên ViT, 8 trên cả 5 mô hình ResNet | "chắc chắn không phải lỗi cài đặt?" |
-| **D4** | Phụ lục C.1 đủ 9 dòng, có cột τ cuối (τ học được 81,7 · λ = 0,5 82,1 · chiếu tuyến tính 82,7 · chỉ cắt vuông 82,8 nhưng ZS tụt còn 73,8) | "từng công tắc ra sao" |
-| **D5** | Phụ lục A.6 mốc ResNet-50, từng hiệu số nhóm / bài báo | "không có probe ImageNet thì sao kiểm được luận điểm chính" |
-| **D6** | Phụ lục A.7 few-shot + lý do hai tập không khớp là **hiệu ứng trần** | "few-shot lệch sao" |
-| **D7** | Phụ lục D.1 đủ 10 dòng + D.2 cấu hình (`--distill 100 --mix-web 1 --web-coco`) | "cấu hình hệ được chọn là gì" |
-| **D8** | `fig17_wiseft` + công thức trộn trọng số θ(α) | "có cách khác giữ ảnh thường không" |
-| **D9** | Mục 2.8 — 3 seed, trung bình ± lệch chuẩn, mức ngẫu nhiên từng thước đo | "có chắc không phải nhiễu" |
-| **D10** | Mục 4.3 — điều nhóm nghĩ sai lúc đầu (tưởng phải *thêm* thành phần ConVIRT) | "quá trình làm thế nào" — đáng trả lời, nó cho thấy nhóm tự sửa giả thuyết |
-| **D11** | `fig23_tuong_phan_clip` — ma trận N×N 4×4, công thức loss đối xứng, τ học được, N = 32.768 so với N = 32 của ConVIRT | "loss tương phản cụ thể tính thế nào" |
-| **D12** | **Vì sao CLIP vẫn là đóng góp lớn** — nội dung đầy đủ ở ngay dưới bảng này | "CLIP chỉ hơn ConVIRT ở dữ liệu thì bài báo có ý nghĩa gì" · "sao không dùng thẳng ConVIRT" |
-| **D13** | **Chưng cất là gì, vì sao ×100** — nội dung đầy đủ ở ngay dưới bảng này | "chưng cất nghĩa là sao" · "sao chọn một trăm" · "có cách chống quên nào khác không" |
-| **D14** | `fig32_he_chon_so_clip_goc` — đủ 10 thước đo của hệ cải tiến: X-quang AUC (3), X-quang P@10 (2), ảnh thường (4 tập + TB); cột cam = hệ được chọn, vạch đứt xám = CLIP gốc, vạch đứt xanh = ConVIRT | "cho xem toàn bộ số của hệ cải tiến" · "ngoài RSNA ra thì sao" |
+**Cách dùng bảng này:** cột *Bỏ vào slide* là thứ phải chép sẵn vào PowerPoint, cột *Hình* là ảnh phải chèn. Nguồn số đều ở `BaoCao_IMRaD_CLIP.md`; mọi hình đều **đã vẽ sẵn** trong `figures/`, không phải vẽ thêm. Tám slide có hình: D4, D6, D8, D11, D14, D15, D16, D17; còn lại là bảng hoặc chữ.
+
+| # | Bỏ vào slide | Hình | Mở khi bị hỏi |
+|---|---|---|---|
+| **D1** | Bảng **A.1** (8 tập zero-shot ViT-B/32, cột Nhóm · Bài báo · Chênh) và bảng **A.3** (6 tập linear probe, kèm C chọn được) | — *(`fig11` đã dùng ở slide 5)* | "số đầy đủ đâu" |
+| **D2** | **Mục 2.7** — đủ 9 dòng thay đổi thiết lập, mỗi dòng kèm ràng buộc tài nguyên gây ra nó | — *(chữ)* | "sao không chạy probe ImageNet / sao chỉ 7 tập" — **quan trọng nhất**, vì đề cho phép đổi settings theo tài nguyên |
+| **D3** | Phụ lục **B**, đúng phần `fig36` **không** vẽ: 8 biến thể trên **5 mô hình ResNet**, và ViT-B/32 — ba cách tiền xử lý cho **cùng một số 48,25**, fp16 cho 48,56 | — *(bảng; `fig36` đã ở slide 7)* | "chắc chắn không phải lỗi cài đặt?" |
+| **D4** | Bảng **C.1** đủ 9 dòng, **có cột τ cuối** (τ học được 81,7 · λ = 0,5 82,1 · chiếu tuyến tính 82,7 · chỉ cắt vuông 82,8 nhưng ZS tụt còn 73,8) · thêm bảng **C.2** (2×2 đầy đủ) và **C.3** (loss kiểm định của bốn ô) | **`fig10_loss_muc3`** — cũng là ảnh thứ hai của slide 10 | "từng công tắc ra sao" · "sao ô nạp trọng số OpenAI lại tệ nhất" |
+| **D5** | Bảng **A.6** — mốc ResNet-50 ImageNet, từng hiệu số nhóm / bài báo (6 dòng) | — | "không có probe ImageNet thì sao kiểm được luận điểm chính" |
+| **D6** | Bảng **A.7** few-shot ViT-L/14@336px (6 dòng) + lý do hai tập không khớp là **hiệu ứng trần** | **`fig13_fewshot`** — linear probe 1–16 ảnh/lớp so với đường zero-shot | "few-shot lệch sao" |
+| **D7** | Bảng **D.1** đủ 10 dòng + **D.2** cấu hình huấn luyện (`--distill 100 --mix-web 1 --web-coco`) | — | "cấu hình hệ được chọn là gì" |
+| **D8** | Công thức trộn trọng số θ(α) = (1 − α)·θ_gốc + α·θ_tinh chỉnh, và vì sao nhóm **không** chọn cách này | **`fig17_wiseft`** — α = 0 / 0,25 / 0,5 / 0,75 / 1 | "có cách khác giữ ảnh thường không" |
+| **D9** | **Mục 2.8** — 3 seed, trung bình ± độ lệch chuẩn, mức đoán ngẫu nhiên của từng thước đo (50 cho AUC, 12,5 cho P@10) | — | "có chắc không phải nhiễu" |
+| **D10** | **Mục 4.3** — điều nhóm nghĩ sai lúc đầu (tưởng phải *thêm* thành phần ConVIRT; hoá ra khi đã có ROCOv2, bỏ chúng đi còn tốt hơn: văn bản→ảnh 29,1 → 33,1) | — | "quá trình làm thế nào" — đáng trả lời, nó cho thấy nhóm tự sửa giả thuyết |
+| **D11** | Tham số loss: τ **học được**, N = 32.768 so với N = 32 của ConVIRT, λ = 0,5 so với 0,75 | **`fig23_tuong_phan_clip`** — ma trận N×N 4×4 và loss đối xứng | "loss tương phản cụ thể tính thế nào" |
+| **D12** | **Vì sao CLIP vẫn là đóng góp lớn** — nội dung đầy đủ ở ngay dưới bảng này | — *(chữ)* | "CLIP chỉ hơn ConVIRT ở dữ liệu thì bài báo có ý nghĩa gì" · "sao không dùng thẳng ConVIRT" |
+| **D13** | **Chưng cất là gì, vì sao ×100** — nội dung đầy đủ ở ngay dưới bảng này | — *(chữ)* | "chưng cất nghĩa là sao" · "sao chọn một trăm" · "có cách chống quên nào khác không" |
+| **D14** | Một dòng dẫn: đủ 10 thước đo của hệ cải tiến — X-quang AUC (3), X-quang P@10 (2), ảnh thường (4 tập + TB) | **`fig32_he_chon_so_clip_goc`** — cột cam = hệ được chọn, vạch đứt xám = CLIP gốc, vạch đứt xanh = ConVIRT | "cho xem toàn bộ số của hệ cải tiến" · "ngoài RSNA ra thì sao" |
+| **D15** | **Chín mô hình của mức 1 là gì:** 4 ViT (B/32 · B/16 · L/14 · L/14@336px) + 5 ResNet. Nói thẳng phạm vi: **5 ResNet chỉ chạy 6 tập**, linear probe đầy đủ chỉ có ở B/32, và MNIST thấp hơn bài báo ở **cả 9/9 mô hình**, chênh **tăng theo cỡ mô hình** | **`fig12_co_mo_hinh`** — chuỗi **4 ViT**, mỗi tập một ô, nét cam = nhóm, vòng đen = bài báo. *Hình này không vẽ 5 ResNet, đừng nói nó là "9 mô hình"* | "chín mô hình là những mô hình nào" · "cỡ mô hình ảnh hưởng ra sao" |
+| **D16** | Bảng **A.2** — chặng tăng nhờ cách viết câu nhắc trên **mọi** tập, không riêng ImageNet (slide 5 chỉ đưa 58,97 → 62,04 → 63,32 của ImageNet; ImageNetV2 là 51,79 → 54,76 → 55,96) | **`fig6_imagenet_prompt`** — ba kiểu prompt so với mốc 63,2 | "cách viết câu nhắc ảnh hưởng mọi tập hay chỉ ImageNet" |
+| **D17** | **CLIP không xử lý được phủ định:** câu "không có X" nằm gần câu "có X" hơn là gần câu bình thường — hạn chế của zero-shot trong y tế mà nhóm tự phát hiện | **`fig9_phu_dinh`** — *(vẽ cho bản ConVIRT, dùng lại được)* | "zero-shot X-quang có thật sự hiểu không" · "có dám dùng lâm sàng không" |
 
 ---
 
