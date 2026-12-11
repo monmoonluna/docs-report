@@ -355,7 +355,7 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 > | **chưng cất ×100 vào CLIP gốc đóng băng** | **chống quên ảnh thường** |
 > | tương phản ảnh web–câu web | chống quên ảnh thường |
 >
-> *Chưng cất = giữ một bản CLIP gốc **đóng băng** làm thầy; mỗi bước, trên cùng một batch ảnh web, bắt mô hình đang học xếp hạng câu **y như thầy**. Thầy không dạy cái đúng — thầy giữ cho trò **đừng trôi**.*
+> *Chưng cất = giữ một bản CLIP gốc **đóng băng** làm mẫu; mỗi bước, trên cùng một batch ảnh web, bắt mô hình đang học xếp hạng câu **y như mẫu**. Mẫu không dạy cái đúng — mẫu giữ cho bản đang học **đừng trôi**.*
 >
 > **ViT-B/16 · 12 epoch *(không phải 30)* · 3 seed · không mượn thành phần nào của ConVIRT**
 
@@ -363,7 +363,7 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 
 ![fig33_pipeline_he_chon](figures/fig33_pipeline_he_chon.png) — pipeline một lượt huấn luyện, đọc từ trái sang: ba nguồn đầu vào (IU X-ray + ROCOv2 · cặp ảnh–câu web · **CLIP gốc đóng băng** ở hộp nét đứt xám) → hộp CLIP ViT-B/16 chạy **ba loss cùng lúc** → **một** bộ trọng số → chấm zero-shot bằng bộ câu `ensemble` 8 + 12. Mỗi mũi tên đánh số ①②③ đúng theo ba số hạng của công thức.
 
-> **Lời nói (~39 giây):** "Cải tiến của nhóm nằm ở đây, và nó không đổi kiến trúc CLIP một chữ nào — chỉ đổi cái mô hình bị kéo bởi những lực nào trong lúc học. Theo sơ đồ: mũi tên một là ảnh X-quang và báo cáo IU, cộng năm nghìn rưỡi ảnh ROCOv2 cho đủ dữ liệu đúng miền, đây là phần dạy nó đọc X-quang. Mũi tên hai là chưng cất: nhóm giữ một bản CLIP gốc đóng băng làm thầy, bắt mô hình đang học phải bám theo ma trận độ giống của thầy, nhân trọng số một trăm — đây là cái neo chống quên. Mũi tên ba là trộn thêm cặp ảnh web và câu web ngay trong lúc học. Ba loss chạy đồng thời mỗi bước, ra một bộ trọng số duy nhất. Thêm hai chi tiết: mười hai epoch chứ không phải ba mươi, đúng bài học của ô đối chứng slide mười; và bộ câu zero-shot chọn trên tập kiểm định, không chạm test."
+> **Lời nói (~39 giây):** "Cải tiến của nhóm nằm ở đây, và nó không đổi kiến trúc CLIP một chữ nào — chỉ đổi cái mô hình bị kéo bởi những lực nào trong lúc học. Theo sơ đồ: mũi tên một là ảnh X-quang và báo cáo IU, cộng năm nghìn rưỡi ảnh ROCOv2 cho đủ dữ liệu đúng miền, đây là phần dạy nó đọc X-quang. Mũi tên hai là chưng cất: nhóm giữ một bản CLIP gốc đóng băng làm mẫu, bắt mô hình đang học phải bám theo ma trận độ giống của mẫu, nhân trọng số một trăm — đây là cái neo chống quên. Mũi tên ba là trộn thêm cặp ảnh web và câu web ngay trong lúc học. Ba loss chạy đồng thời mỗi bước, ra một bộ trọng số duy nhất. Thêm hai chi tiết: mười hai epoch chứ không phải ba mươi, đúng bài học của ô đối chứng slide mười; và bộ câu zero-shot chọn trên tập kiểm định, không chạm test."
 
 ---
 
@@ -556,11 +556,11 @@ Mở khi bị hỏi về loss thứ hai của hệ cải tiến.
 
 **Chữ trên slide:**
 
-> ### Chưng cất = bắt trò bắt chước thầy, không phải học từ nhãn
+> ### Chưng cất = bắt bản đang học bắt chước một bản mẫu, không phải học từ nhãn
 >
-> 1. Giữ **hai bản CLIP**: bản OpenAI **đóng băng** (thầy) và bản đang tinh chỉnh (trò)
+> 1. Giữ **hai bản CLIP**: bản OpenAI **đóng băng** (**mẫu**, tiếng Anh gọi là *teacher*) và bản đang tinh chỉnh (**bản đang học**, *student*)
 > 2. Cho **cả hai** chấm cùng một batch ảnh–câu web → hai ma trận độ giống N×N
-> 3. Phạt bằng KL để phân bố của trò bám theo thầy
+> 3. Phạt bằng KL để phân bố của bản đang học bám theo mẫu
 >
 > $$\mathcal{L}_{\text{distill}} = \mathrm{KL}\big(p^{\text{gốc}} \,\big\|\, p^{\text{học}}\big), \qquad p_{ij} = \mathrm{softmax}_j(s_{ij})$$
 >
@@ -577,13 +577,14 @@ Mở khi bị hỏi về loss thứ hai của hệ cải tiến.
 > nhất đã kém 2,1%; chỉ học 4 khối cuối kém 2,2%. WiSE-FT sửa quên **sau** khi học, còn chưng cất
 > giữ mô hình **trong lúc** học — và chưng cất thắng: ảnh thường **81,7** so với **72,8**.
 
-**Biểu đồ:** không có, hoặc dùng lại `fig34_vi_sao_tung_thanh_phan` — cột "bỏ chưng cất" dài áp đảo.
+**Biểu đồ:** không có, hoặc dùng lại `fig34_vi_sao_tung_thanh_phan` — dòng "Chưng cất ×100" có thanh xám dài thứ hai (−27,5 điểm), chỉ sau dòng bỏ toàn bộ phần tinh chỉnh.
 
 > **Lời nói (~40 giây, chỉ khi bị hỏi):** "Chưng cất tri thức là bắt mô hình đang học bắt chước một
-> mô hình thầy thay vì học từ nhãn. Ở đây nhóm giữ hai bản CLIP: bản gốc của OpenAI đóng băng làm
-> thầy, và bản đang tinh chỉnh làm trò. Mỗi bước, nhóm lấy một batch ảnh và câu lấy từ web, cho cả
-> hai cùng chấm, ra hai ma trận độ giống, rồi phạt bằng KL để trò xếp hạng y như thầy. Thầy không
-> dạy cái gì đúng cả — thầy chỉ giữ cho trò đừng trôi khỏi chính nó lúc ban đầu. Con số: bỏ chưng
+> mô hình mẫu thay vì học từ nhãn. Ở đây nhóm giữ hai bản CLIP: bản gốc của OpenAI đóng băng làm
+> mẫu, và bản đang tinh chỉnh là bản đang học. Mỗi bước, nhóm lấy một batch ảnh và câu lấy từ web,
+> cho cả hai cùng chấm, ra hai ma trận độ giống, rồi phạt bằng KL để bản đang học xếp hạng y như
+> mẫu. Bản mẫu không dạy cái gì đúng cả — nó chỉ giữ cho bản đang học đừng trôi khỏi chính nó lúc
+> ban đầu. Con số: bỏ chưng
 > cất thì ảnh thường sụp từ tám mươi tư phẩy chín xuống hai mươi tư, giữ thì được tám mươi mốt
 > phẩy bảy, tức chín mươi sáu phần trăm. Hệ số một trăm không phải chọn bừa: quy tắc đặt trước là lấy mức phạt mạnh nhất mà loss
 > kiểm định không kém bản tinh chỉnh thường quá một phần trăm, và một trăm kém không phẩy bảy."
