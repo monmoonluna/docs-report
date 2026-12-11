@@ -366,7 +366,7 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 
 **Biểu đồ:** `fig33_pipeline_he_chon`
 
-![fig33_pipeline_he_chon](figures/fig33_pipeline_he_chon.png) — pipeline một lượt huấn luyện, đọc từ trái sang: ba nguồn đầu vào (IU X-ray + ROCOv2 · cặp ảnh–câu web · **CLIP gốc đóng băng** ở hộp nét đứt xám) → hộp CLIP ViT-B/16 chạy **ba loss cùng lúc** → **một** bộ trọng số → chấm zero-shot bằng bộ câu `ensemble` 8 + 12. Mỗi mũi tên đánh số ①②③ đúng theo ba số hạng của công thức.
+![fig33_pipeline_he_chon](figures/fig33_pipeline_he_chon.png) — pipeline một lượt huấn luyện, đọc từ trái sang: ba nguồn đầu vào (IU X-ray + ROCOv2 · cặp ảnh–câu web · **CLIP gốc đóng băng** ở hộp nét đứt xám) → hộp CLIP ViT-B/16 chạy **ba loss cùng lúc** → **một** bộ trọng số **dùng chung cho X-quang và ảnh thường** → chấm zero-shot bằng bộ câu `ensemble` 8 + 12. Mỗi mũi tên đánh số ①②③ đúng theo ba số hạng của công thức.
 
 > **Lời nói (~39 giây):** "Cải tiến của nhóm không đổi kiến trúc CLIP một chữ nào — chỉ đổi những lực kéo mô hình trong lúc học. Theo sơ đồ: mũi tên một là ảnh X-quang và báo cáo IU, cộng năm nghìn rưỡi ảnh ROCOv2 cho đủ dữ liệu đúng miền, đây là phần dạy nó đọc X-quang. Mũi tên hai là chưng cất: giữ một bản CLIP gốc đóng băng làm mẫu, bắt bản đang học cho ra vector sát vector của mẫu trên cùng một ảnh, nhân trọng số một trăm — đây là cái neo chống quên. Mũi tên ba là trộn thêm cặp ảnh web và câu web ngay trong lúc học. Ba loss chạy đồng thời mỗi bước, ra một bộ trọng số duy nhất. Thêm hai chi tiết: mười hai epoch chứ không phải ba mươi, đúng bài học của ô đối chứng slide mười; và bộ câu zero-shot chọn trên tập kiểm định, không chạm test."
 
