@@ -179,14 +179,16 @@ Tám mục bám **ba câu hỏi nghiên cứu**: 01–02 là nền chung, **CH1*
 > *Một **ô so sánh** = một mô hình, trên một tập, với một thước đo — nhóm đếm được 25 ô.*
 > ***Linear probe** = **đóng băng** CLIP, chỉ huấn luyện một lớp phân loại đặt lên trên đặc trưng của nó.*
 >
-> **Prompt: 58,97 → 62,04 → 63,32 = +4,4 điểm**
-> *(tên lớp trần → 1 mẫu câu → 80 mẫu câu)*
+> **Câu nhắc: 58,97 → 62,04 → 63,32 = +4,4 điểm**
+> *(chỉ tên lớp → 1 mẫu câu → gộp 80 mẫu câu)*
+>
+> ***Câu nhắc** (prompt) = câu viết cho mỗi lớp để chấm, ví dụ “a photo of a dog.” — CLIP không có lớp đầu ra, nên **đổi câu là đổi kết quả**.*
 
 **Biểu đồ:** `fig11_muc1_so_paper`
 
-![fig11_muc1_so_paper](figures/fig11_muc1_so_paper.png) — **hai ô cạnh nhau: Zero-shot và Linear probe**, mỗi ô 8 tập xếp dọc. **Chấm cam đặc = nhóm, vòng rỗng đen = bài báo**, khoảng cách giữa hai ký hiệu chính là chênh, bên cạnh ghi sẵn số nhóm và độ chênh. **Hình không có vạch ±1 điểm, cũng không có biểu đồ prompt chèn góc** — con số 22/25 và chặng prompt đọc từ bảng trên slide (chặng prompt có hình riêng ở **ô 2 của `fig35`**).
+![fig11_muc1_so_paper](figures/fig11_muc1_so_paper.png) — **hai ô cạnh nhau: Zero-shot và Linear probe**, mỗi ô 8 tập xếp dọc. **Chấm cam đặc = nhóm, vòng rỗng đen = bài báo**, khoảng cách giữa hai ký hiệu chính là chênh, bên cạnh ghi sẵn số nhóm và độ chênh. **Hình không có vạch ±1 điểm, cũng không có biểu đồ câu nhắc chèn góc** — con số 22/25 và chặng câu nhắc đọc từ bảng trên slide (chặng này có hình riêng ở **ô 2 của `fig35`**).
 
-> **Lời nói (~45 giây):** "Kết quả mức một: hai mươi hai trên hai mươi lăm ô lệch không quá một điểm. Mỗi ô là một mô hình, trên một tập, với một thước đo; nhóm đếm được hai mươi lăm ô như vậy. Trên hình là chấm cam gần như nằm trùng vòng rỗng của bài báo. Zero-shot ImageNet trên năm mươi nghìn ảnh, nhóm được sáu mươi ba phẩy ba hai, bài báo báo sáu mươi ba phẩy hai. Linear probe — tức đóng băng CLIP rồi chỉ huấn luyện một lớp phân loại đặt lên trên — trên CIFAR một trăm khớp tới chữ số thập phân. Độ bền và truy hồi với mô hình lớn cũng đúng số. Còn chặng tăng nhờ cách viết câu nhắc, đọc ở bảng: tên lớp trần năm mươi tám phẩy chín bảy, thêm một mẫu câu lên sáu mươi hai, gộp tám mươi mẫu câu lên sáu mươi ba phẩy ba hai — đúng mức gần năm phần trăm mà bài báo mô tả."
+> **Lời nói (~45 giây):** "Kết quả mức một: hai mươi hai trên hai mươi lăm ô lệch không quá một điểm. Mỗi ô là một mô hình, trên một tập, với một thước đo; nhóm đếm được hai mươi lăm ô như vậy. Trên hình là chấm cam gần như nằm trùng vòng rỗng của bài báo. Zero-shot ImageNet trên năm mươi nghìn ảnh, nhóm được sáu mươi ba phẩy ba hai, bài báo báo sáu mươi ba phẩy hai. Linear probe — tức đóng băng CLIP rồi chỉ huấn luyện một lớp phân loại đặt lên trên — trên CIFAR một trăm khớp tới chữ số thập phân. Độ bền và truy hồi với mô hình lớn cũng đúng số. Còn chặng tăng nhờ cách viết câu nhắc, đọc ở bảng: chỉ tên lớp thì năm mươi tám phẩy chín bảy, thêm một mẫu câu lên sáu mươi hai, gộp tám mươi mẫu câu lên sáu mươi ba phẩy ba hai — đúng mức gần năm phần trăm mà bài báo mô tả."
 
 ---
 
@@ -225,14 +227,14 @@ Tám mục bám **ba câu hỏi nghiên cứu**: 01–02 là nền chung, **CH1*
 >
 > - 3 cách tiền xử lý → **cùng một số**
 > - fp16 79,2 · bilinear 78,2 · nearest 70,8
-> - đổi bộ mẫu câu → tụt còn 63,5
+> - đổi **bộ câu nhắc** → tụt còn 63,5
 > - **OpenCLIP, cùng trọng số → 79,2**
 >
 > **88,3 không dùng lại được bằng trọng số đã công bố**
 
 **Biểu đồ — `fig36_mnist_bien_the`:** cột ngang, 10 cách đo của Phụ lục B (79,34 · 79,21 · 79,17 · **79,13 · 79,13** — hai cách trùng nhau · 78,20 · 77,11 · 70,77 · 70,28 · 63,50), thêm **một cột khác màu cho OpenCLIP 79,2** và **một vạch đứt đỏ ở 88,3** kẻ ngang toàn hình. Không cột nào chạm vạch — đó là toàn bộ thông điệp của slide.
 
-> **Lời nói (~45 giây):** "Ô không khớp là MNIST, và nhóm truy nó tới cùng. Thấp hơn bài báo ở cả chín trên chín mô hình, với mô hình lớn nhất là bảy mươi chín phẩy một so với tám mươi tám phẩy ba. Vạch đứt đỏ trên hình là con số của bài báo, còn các cột là mười cách đo nhóm đã thử: ba cách tiền xử lý cho cùng một số, nửa độ chính xác không đổi, hai cách phóng ảnh khác đều kém hơn, đổi bộ mẫu câu thì tụt còn sáu mươi ba. Không cột nào chạm tới vạch đỏ. Cột màu khác là bảng độc lập của OpenCLIP trên cùng trọng số, cũng bảy mươi chín phẩy hai. Nhóm không nói bài báo sai, nhưng với người chỉ có trọng số công khai thì tám mươi tám phẩy ba là con số không dùng lại được."
+> **Lời nói (~45 giây):** "Ô không khớp là MNIST, và nhóm truy nó tới cùng. Thấp hơn bài báo ở cả chín trên chín mô hình, với mô hình lớn nhất là bảy mươi chín phẩy một so với tám mươi tám phẩy ba. Vạch đứt đỏ trên hình là con số của bài báo, còn các cột là mười cách đo nhóm đã thử: ba cách tiền xử lý cho cùng một số, nửa độ chính xác không đổi, hai cách phóng ảnh khác đều kém hơn, đổi bộ câu nhắc thì tụt còn sáu mươi ba. Không cột nào chạm tới vạch đỏ. Cột màu khác là bảng độc lập của OpenCLIP trên cùng trọng số, cũng bảy mươi chín phẩy hai. Nhóm không nói bài báo sai, nhưng với người chỉ có trọng số công khai thì tám mươi tám phẩy ba là con số không dùng lại được."
 
 ---
 
@@ -256,7 +258,7 @@ Tám mục bám **ba câu hỏi nghiên cứu**: 01–02 là nền chung, **CH1*
 
 **Biểu đồ:** `fig39_pipeline_clip`
 
-![fig39_pipeline_clip](figures/fig39_pipeline_clip.png) — **pipeline thuật toán CLIP**, hai tầng. Tầng A (huấn luyện): N ảnh → encoder ảnh và N câu → encoder văn bản → chiếu tuyến tính + chuẩn hoá L2 → ma trận N×N (đường chéo là cặp đúng) → loss hai chiều. Tầng B (chấm zero-shot): tên lớp → mẫu câu → encoder văn bản ra K vector câu, ảnh cần đoán → encoder ảnh ra 1 vector, so cosine → lớp điểm cao nhất. **Bốn công tắc ①②③④ đánh dấu ngay trên sơ đồ** đúng chỗ chúng nằm: phép chiếu, nhiệt độ τ, trọng số λ, khởi tạo + tăng cường. Hai công thức đặt nhỏ dưới sơ đồ:
+![fig39_pipeline_clip](figures/fig39_pipeline_clip.png) — **pipeline thuật toán CLIP**, hai tầng. Tầng A (huấn luyện): N ảnh → encoder ảnh và N câu → encoder văn bản → chiếu tuyến tính + chuẩn hoá L2 → ma trận N×N (đường chéo là cặp đúng) → loss hai chiều. Tầng B (chấm zero-shot): tên lớp → câu nhắc → encoder văn bản ra K vector câu, ảnh cần đoán → encoder ảnh ra 1 vector, so cosine → lớp điểm cao nhất. **Bốn công tắc ①②③④ đánh dấu ngay trên sơ đồ** đúng chỗ chúng nằm: phép chiếu, nhiệt độ τ, trọng số λ, khởi tạo + tăng cường. Hai công thức đặt nhỏ dưới sơ đồ:
 
 $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVert\mathbf{u}_j\rVert}\cdot\frac{1}{\tau} \qquad \mathcal{L} = \lambda\,\mathcal{L}^{(v\to u)} + (1-\lambda)\,\mathcal{L}^{(u\to v)}$$
 
@@ -366,9 +368,9 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 
 **Biểu đồ:** `fig33_pipeline_he_chon`
 
-![fig33_pipeline_he_chon](figures/fig33_pipeline_he_chon.png) — pipeline một lượt huấn luyện, đọc từ trái sang: ba nguồn đầu vào (IU X-ray + ROCOv2 · cặp ảnh–câu web · **CLIP gốc đóng băng** ở hộp nét đứt xám) → hộp CLIP ViT-B/16 chạy **ba loss cùng lúc** → **một** bộ trọng số **dùng chung cho X-quang và ảnh thường** → chấm zero-shot bằng bộ câu `ensemble` 8 + 12. Mỗi mũi tên đánh số ①②③ đúng theo ba số hạng của công thức.
+![fig33_pipeline_he_chon](figures/fig33_pipeline_he_chon.png) — pipeline một lượt huấn luyện, đọc từ trái sang: ba nguồn đầu vào (IU X-ray + ROCOv2 · cặp ảnh–câu web · **CLIP gốc đóng băng** ở hộp nét đứt xám) → hộp CLIP ViT-B/16 chạy **ba loss cùng lúc** → **một** bộ trọng số **dùng chung cho X-quang và ảnh thường** → chấm zero-shot bằng **bộ câu nhắc** `ensemble` 8 + 12. Mỗi mũi tên đánh số ①②③ đúng theo ba số hạng của công thức.
 
-> **Lời nói (~39 giây):** "Cải tiến của nhóm không đổi kiến trúc CLIP một chữ nào — chỉ đổi những lực kéo mô hình trong lúc học. Theo sơ đồ: mũi tên một là ảnh X-quang và báo cáo IU, cộng năm nghìn rưỡi ảnh ROCOv2 cho đủ dữ liệu đúng miền, đây là phần dạy nó đọc X-quang. Mũi tên hai là chưng cất: giữ một bản CLIP gốc đóng băng làm mẫu, bắt bản đang học cho ra vector sát vector của mẫu trên cùng một ảnh, nhân trọng số một trăm — đây là cái neo chống quên. Mũi tên ba là trộn thêm cặp ảnh web và câu web ngay trong lúc học. Ba loss chạy đồng thời mỗi bước, ra một bộ trọng số duy nhất. Thêm hai chi tiết: mười hai epoch chứ không phải ba mươi, đúng bài học của ô đối chứng slide mười; và bộ câu zero-shot chọn trên tập kiểm định, không chạm test."
+> **Lời nói (~39 giây):** "Cải tiến của nhóm không đổi kiến trúc CLIP một chữ nào — chỉ đổi những lực kéo mô hình trong lúc học. Theo sơ đồ: mũi tên một là ảnh X-quang và báo cáo IU, cộng năm nghìn rưỡi ảnh ROCOv2 cho đủ dữ liệu đúng miền, đây là phần dạy nó đọc X-quang. Mũi tên hai là chưng cất: giữ một bản CLIP gốc đóng băng làm mẫu, bắt bản đang học cho ra vector sát vector của mẫu trên cùng một ảnh, nhân trọng số một trăm — đây là cái neo chống quên. Mũi tên ba là trộn thêm cặp ảnh web và câu web ngay trong lúc học. Ba loss chạy đồng thời mỗi bước, ra một bộ trọng số duy nhất. Thêm hai chi tiết: mười hai epoch chứ không phải ba mươi, đúng bài học của ô đối chứng slide mười; và bộ câu nhắc dùng lúc chấm thì chọn trên tập kiểm định, không chạm test."
 
 ---
 
@@ -403,7 +405,7 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 >
 > | Bỏ gì | Thước đo | Trước → sau |
 > |---|---|---|
-> | bộ câu `ensemble` | ZS RSNA | 84,3 → **76,5** |
+> | bộ câu nhắc `ensemble` | ZS RSNA | 84,3 → **76,5** |
 > | trộn cặp ảnh web | TB ảnh thường | 84,4 → 82,6 |
 > | 5,5 nghìn ROCOv2 | văn bản→ảnh | 33,1 → 24,2 |
 > | **chưng cất ×100** | TB ảnh thường | 82,5 → **55,0** |
@@ -414,7 +416,7 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 
 ![fig34_vi_sao_tung_thanh_phan](figures/fig34_vi_sao_tung_thanh_phan.png) — **tạ đơn**: mỗi hàng một thứ bị bỏ, **chấm cam = hệ được chọn, chấm xám = sau khi bỏ**, thanh xám nối hai chấm chính là phần mất đi. Khác bản cột cũ ở chỗ **đọc được cả giá trị thật**, không chỉ độ chênh. **Hình có 5 hàng, bảng trên slide có 4**: hàng trên cùng “toàn bộ phần tinh chỉnh” 84,3 → 40,3 là mốc *về lại CLIP gốc*, không phải một thành phần; dài nhất **trong các thành phần** là chưng cất 82,5 → 55,0. Ba thước đo khác thang nằm chung một trục nên **chỉ so trong dòng**; vạch chấm dọc ở 50 chỉ có nghĩa với hai dòng AUC.
 
-> **Lời nói (~30 giây):** "Để chứng minh không thành phần nào là trang trí, nhóm bỏ thử từng cái. Chấm cam là hệ được chọn, chấm xám là sau khi bỏ, thanh xám nối hai chấm là phần mất đi. Bỏ bộ câu nhắc, zero-shot tụt từ tám mươi tư phẩy ba xuống bảy mươi sáu phẩy năm. Bỏ ROCOv2, tìm ảnh bằng câu tụt từ ba mươi ba xuống hai mươi tư. Thanh dài nhất trong các thành phần là chưng cất: ảnh thường sụp từ tám mươi hai phẩy năm xuống năm mươi lăm — đúng cái neo chống quên ở slide mười hai; dòng đó đo trên bản B ba mươi hai nên con số nền hơi khác. Hàng trên cùng chỉ là mốc: bỏ cả phần tinh chỉnh thì về đúng CLIP gốc, bốn mươi phẩy ba."
+> **Lời nói (~30 giây):** "Để chứng minh không thành phần nào là trang trí, nhóm bỏ thử từng cái. Chấm cam là trước, chấm xám là sau khi bỏ, thanh nối là phần mất đi. Bỏ bộ câu nhắc, zero-shot tụt gần tám điểm. Bỏ ROCOv2, tìm ảnh bằng câu tụt từ ba mươi ba xuống hai mươi tư. Thanh dài nhất trong các thành phần là chưng cất: ảnh thường sụp từ tám mươi hai phẩy năm xuống năm mươi lăm — đúng cái neo chống quên ở slide mười hai. Hàng dưới cùng là thanh ngắn nhất: bỏ phần trộn ảnh web thì ảnh thường chỉ hụt gần hai điểm, nhưng vẫn ngoài dao động giữa các seed. Hàng trên cùng chỉ là mốc: bỏ cả phần tinh chỉnh thì về đúng CLIP gốc, bốn mươi phẩy ba."
 
 ---
 
