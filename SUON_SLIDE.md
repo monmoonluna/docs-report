@@ -219,22 +219,22 @@ Tám mục bám **ba câu hỏi nghiên cứu**: 01–02 là nền chung, **CH1*
 
 **Chữ trên slide:**
 
-> ### MNIST thấp hơn bài báo ở 9/9 mô hình, từ 3,7 đến 26,2 điểm
+> ### MNIST thấp hơn bài báo ở 9/9 mô hình *(cấu hình mặc định)*, từ 3,7 đến 26,2 điểm
 >
-> # ViT-L/14@336px: nhóm 79,1 — bài báo 88,3
+> # ViT-L/14@336px: nhóm 79,1 · tốt nhất 80,7 — bài báo 88,3
 >
-> Đã loại trừ năm nguyên nhân:
+> Đã thử 11 cách đo:
 >
-> - 3 cách tiền xử lý → **cùng một số**
-> - fp16 79,2 · bilinear 78,2 · nearest 70,8
+> - 3 cách tiền xử lý → **cùng một số** · fp16 79,2
+> - đổi cách phóng ảnh: nearest 70,8 · bilinear 78,2 · **lanczos 80,7**
 > - đổi **bộ câu nhắc** → tụt còn 63,5
 > - **OpenCLIP, cùng trọng số → 79,2**
 >
 > **88,3 không dùng lại được bằng trọng số đã công bố**
 
-**Biểu đồ — `fig36_mnist_bien_the`:** cột ngang, 10 cách đo của Phụ lục B (79,34 · 79,21 · 79,17 · **79,13 · 79,13** — hai cách trùng nhau · 78,20 · 77,11 · 70,77 · 70,28 · 63,50), thêm **một cột khác màu cho OpenCLIP 79,2** và **một vạch đứt đỏ ở 88,3** kẻ ngang toàn hình. Không cột nào chạm vạch — đó là toàn bộ thông điệp của slide.
+**Biểu đồ — `fig36_mnist_bien_the`:** cột ngang, **11 cách đo** (**80,72 lanczos** · 79,34 · 79,21 · 79,17 · **79,13 · 79,13** — hai cách trùng nhau · 78,20 · 77,11 · 70,77 · 70,28 · 63,50), thêm **một cột xanh đậm cho OpenCLIP 79,2** và **một vạch đứt đỏ ở 88,3** kẻ ngang toàn hình. Không cột nào chạm vạch — đó là toàn bộ thông điệp của slide. Cột lanczos đo bằng đường riêng `clip_repro/clip_toai`; hai đường khớp **12/12 ô chung, lệch 0,00**.
 
-> **Lời nói (~45 giây):** "Ô không khớp là MNIST, và nhóm truy nó tới cùng. Thấp hơn bài báo ở cả chín trên chín mô hình, với mô hình lớn nhất là bảy mươi chín phẩy một so với tám mươi tám phẩy ba. Vạch đứt đỏ trên hình là con số của bài báo, còn các cột là mười cách đo nhóm đã thử: ba cách tiền xử lý cho cùng một số, nửa độ chính xác không đổi, hai cách phóng ảnh khác đều kém hơn, đổi bộ câu nhắc thì tụt còn sáu mươi ba. Không cột nào chạm tới vạch đỏ. Cột màu khác là bảng độc lập của OpenCLIP trên cùng trọng số, cũng bảy mươi chín phẩy hai. Nhóm không nói bài báo sai, nhưng với người chỉ có trọng số công khai thì tám mươi tám phẩy ba là con số không dùng lại được."
+> **Lời nói (~45 giây):** "Ô không khớp là MNIST, và nhóm truy nó tới cùng. Ở cấu hình mặc định, MNIST thấp hơn bài báo ở cả chín trên chín mô hình. Vạch đứt đỏ là con số của bài báo, các cột là mười một cách đo nhóm đã thử. Điểm đáng nói: MNIST rất nhạy với cách phóng ảnh, vì ảnh hai mươi tám điểm ảnh phải phóng lên mười hai lần — chỉ đổi kiểu nội suy đã làm điểm đổi tới mười tám. Cột cao nhất là lanczos, tám mươi phẩy bảy, vẫn hụt bảy phẩy sáu. Cột xanh đậm là bảng độc lập của OpenCLIP trên cùng trọng số, cũng bảy mươi chín phẩy hai. Nhóm không nói bài báo sai: chính bài báo ghi các tập kiểm định đã dùng lúc phát triển, nên cấu hình cho tám mươi tám phẩy ba có thể đã chọn trên chính MNIST. Nhưng với người chỉ có trọng số công khai, đó là con số không dùng lại được."
 
 ---
 
@@ -505,7 +505,7 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 | **D12** | **Vì sao CLIP vẫn là đóng góp lớn** — nội dung đầy đủ ở ngay dưới bảng này | — *(chữ)* | "CLIP chỉ hơn ConVIRT ở dữ liệu thì bài báo có ý nghĩa gì" · "sao không dùng thẳng ConVIRT" |
 | **D13** | **Chưng cất là gì, vì sao ×100** — nội dung đầy đủ ở ngay dưới bảng này | — *(chữ)* | "chưng cất nghĩa là sao" · "sao chọn một trăm" · "có cách chống quên nào khác không" |
 | **D14** | Một dòng dẫn: đủ 10 thước đo của hệ cải tiến — X-quang AUC (3), X-quang P@10 (2), ảnh thường (4 tập + TB) | **`fig32_he_chon_so_clip_goc`** — cột cam = hệ được chọn, vạch đứt xám = CLIP gốc, vạch đứt xanh = ConVIRT | "cho xem toàn bộ số của hệ cải tiến" · "ngoài RSNA ra thì sao" |
-| **D15** | **Chín mô hình của mức 1 là gì:** 4 ViT (B/32 · B/16 · L/14 · L/14@336px) + 5 ResNet. Nói thẳng phạm vi: **5 ResNet chỉ chạy 6 tập**, linear probe đầy đủ chỉ có ở B/32, và MNIST thấp hơn bài báo ở **cả 9/9 mô hình**, chênh **tăng theo cỡ mô hình** | **`fig12_co_mo_hinh`** — chuỗi **4 ViT**, mỗi tập một ô, nét cam = nhóm, vòng đen = bài báo. *Hình này không vẽ 5 ResNet, đừng nói nó là "9 mô hình"* | "chín mô hình là những mô hình nào" · "cỡ mô hình ảnh hưởng ra sao" |
+| **D15** | **Chín mô hình của mức 1 là gì:** 4 ViT (B/32 · B/16 · L/14 · L/14@336px) + 5 ResNet. Nói thẳng phạm vi: **5 ResNet chỉ chạy 6 tập**, linear probe đầy đủ chỉ có ở B/32, và MNIST thấp hơn bài báo ở **cả 9/9 mô hình** ở cấu hình mặc định. Chênh **chỉ tăng theo cỡ trong nhóm ViT**; với ResNet thì ngược — RN50x64 to nhất mà lệch nhỏ nhất (−5,0), RN50x4 lệch lớn nhất (−26,2) | **`fig12_co_mo_hinh`** — chuỗi **4 ViT**, mỗi tập một ô, nét cam = nhóm, vòng đen = bài báo. *Hình này không vẽ 5 ResNet, đừng nói nó là "9 mô hình"* | "chín mô hình là những mô hình nào" · "cỡ mô hình ảnh hưởng ra sao" |
 | **D16** | Bảng **A.2** — chặng tăng nhờ cách viết câu nhắc trên **mọi** tập, không riêng ImageNet (slide 5 chỉ đưa 58,97 → 62,04 → 63,32 của ImageNet; ImageNetV2 là 51,79 → 54,76 → 55,96) | **`fig6_imagenet_prompt`** — ba kiểu prompt so với mốc 63,2 | "cách viết câu nhắc ảnh hưởng mọi tập hay chỉ ImageNet" |
 | **D17** | **CLIP không xử lý được phủ định:** câu "không có X" nằm gần câu "có X" hơn là gần câu bình thường — hạn chế của zero-shot trong y tế mà nhóm tự phát hiện | **`fig9_phu_dinh`** — *(vẽ cho bản ConVIRT, dùng lại được)* | "zero-shot X-quang có thật sự hiểu không" · "có dám dùng lâm sàng không" |
 
