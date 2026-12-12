@@ -11,7 +11,7 @@
 | **Nguyệt** | 11–15 | CH3: động cơ, phương pháp, kết quả, kết luận | 3,35 |
 | *Nguyệt* | *demo* | *Hai mô hình cạnh nhau + Q&A* | *5,00* |
 
-**Câu chuyển:** Nha → Toại cuối slide 6 (*"Hai mươi hai trên hai mươi lăm ô khớp. Ô không khớp và phần kiểm thuật toán là của Toại."*); Toại → Nguyệt cuối slide 10 (*"Trọng số tốt không tự bảo vệ được mình. Cách giữ nó là phần của Nguyệt."*).
+**Câu chuyển:** Nha → Toại cuối slide 6 (*"Năm mươi chín trên sáu mươi chín ô khớp. Ô không khớp và phần kiểm thuật toán là của Toại."*); Toại → Nguyệt cuối slide 10 (*"Trọng số tốt không tự bảo vệ được mình. Cách giữ nó là phần của Nguyệt."*).
 
 ## Cách đọc file này
 
@@ -163,11 +163,12 @@ Tám mục bám **ba câu hỏi nghiên cứu**: 01–02 là nền chung, **CH1*
 
 ---
 
-## Slide 5. CH1 · Kết quả — 22 trên 25 ô lệch không quá 1 điểm · Nha · 0,75 phút
+## Slide 5. CH1 · Kết quả — 59 trên 69 ô lệch không quá 1 điểm · Nha · 0,75 phút
 
 **Chữ trên slide:**
 
-> # 22/25 ô so sánh lệch ≤ 1 điểm
+> # 59/69 ô so sánh lệch ≤ 1 điểm
+> ## trên cả 9 mô hình của bài báo
 >
 > | Thử nghiệm | Nhóm | Bài báo |
 > |---|---|---|
@@ -176,7 +177,7 @@ Tám mục bám **ba câu hỏi nghiên cứu**: 01–02 là nền chung, **CH1*
 > | Độ bền ImageNet-R, L/14@336px | **89,0** | 88,9 |
 > | Truy hồi Flickr30k văn bản R@1 | 87,6 | 88,0 |
 >
-> *Một **ô so sánh** = một mô hình, trên một tập, với một thước đo — nhóm đếm được 25 ô.*
+> *Một **ô so sánh** = một mô hình, trên một tập, với một thước đo, mà **cả hai bên đều có số** — nhóm đếm được **78 ô** trên 9 mô hình; bỏ 9 ô MNIST (xét riêng, slide 6) còn 69.*
 > ***Linear probe** = **đóng băng** CLIP, chỉ huấn luyện một lớp phân loại đặt lên trên đặc trưng của nó.*
 >
 > **Câu nhắc: 58,97 → 62,04 → 63,32 = +4,4 điểm**
@@ -186,9 +187,9 @@ Tám mục bám **ba câu hỏi nghiên cứu**: 01–02 là nền chung, **CH1*
 
 **Biểu đồ:** `fig11_muc1_so_paper`
 
-![fig11_muc1_so_paper](figures/fig11_muc1_so_paper.png) — **hai ô cạnh nhau: Zero-shot và Linear probe**, mỗi ô 8 tập xếp dọc. **Chấm cam đặc = nhóm, vòng rỗng đen = bài báo**, khoảng cách giữa hai ký hiệu chính là chênh, bên cạnh ghi sẵn số nhóm và độ chênh. **Hình không có vạch ±1 điểm, cũng không có biểu đồ câu nhắc chèn góc** — con số 22/25 và chặng câu nhắc đọc từ bảng trên slide (chặng này có hình riêng ở **ô 2 của `fig35`**).
+![fig11_muc1_so_paper](figures/fig11_muc1_so_paper.png) — **hai ô cạnh nhau: Zero-shot và Linear probe**, mỗi ô 8 tập xếp dọc. **Chấm cam đặc = nhóm, vòng rỗng đen = bài báo**, khoảng cách giữa hai ký hiệu chính là chênh, bên cạnh ghi sẵn số nhóm và độ chênh. **Hình không có vạch ±1 điểm, cũng không có biểu đồ câu nhắc chèn góc** — con số 59/69 và chặng câu nhắc đọc từ bảng trên slide (chặng này có hình riêng ở **ô 2 của `fig35`**).
 
-> **Lời nói (~45 giây):** "Kết quả mức một: hai mươi hai trên hai mươi lăm ô lệch không quá một điểm. Mỗi ô là một mô hình, trên một tập, với một thước đo; nhóm đếm được hai mươi lăm ô như vậy. Trên hình là chấm cam gần như nằm trùng vòng rỗng của bài báo. Zero-shot ImageNet trên năm mươi nghìn ảnh, nhóm được sáu mươi ba phẩy ba hai, bài báo ghi sáu mươi ba phẩy hai. Linear probe — tức đóng băng CLIP rồi chỉ huấn luyện một lớp phân loại đặt lên trên — trên CIFAR một trăm khớp tới chữ số thập phân. Độ bền và truy hồi với mô hình lớn cũng đúng số. Còn chặng tăng nhờ cách viết câu nhắc, đọc ở bảng: chỉ tên lớp thì năm mươi tám phẩy chín bảy, thêm một mẫu câu lên sáu mươi hai, gộp tám mươi mẫu câu lên sáu mươi ba phẩy ba hai — đúng mức gần năm phần trăm mà bài báo mô tả."
+> **Lời nói (~45 giây):** "Kết quả mức một: trên cả chín mô hình của bài báo, năm mươi chín trên sáu mươi chín ô lệch không quá một điểm. Mỗi ô là một mô hình, trên một tập, với một thước đo mà cả hai bên đều có số; nhóm đếm được bảy mươi tám ô, trong đó chín ô MNIST xét riêng. Trên hình là chấm cam gần như nằm trùng vòng rỗng của bài báo. Zero-shot ImageNet trên năm mươi nghìn ảnh, nhóm được sáu mươi ba phẩy ba hai, bài báo ghi sáu mươi ba phẩy hai. Linear probe — tức đóng băng CLIP rồi chỉ huấn luyện một lớp phân loại đặt lên trên — trên CIFAR một trăm khớp tới chữ số thập phân. Độ bền và truy hồi với mô hình lớn cũng đúng số. Còn chặng tăng nhờ cách viết câu nhắc, đọc ở bảng: chỉ tên lớp thì năm mươi tám phẩy chín bảy, thêm một mẫu câu lên sáu mươi hai, gộp tám mươi mẫu câu lên sáu mươi ba phẩy ba hai — đúng mức gần năm phần trăm mà bài báo mô tả."
 
 ---
 
@@ -209,7 +210,7 @@ Tám mục bám **ba câu hỏi nghiên cứu**: 01–02 là nền chung, **CH1*
 
 **Biểu đồ:** **ô 3 của `fig35_tai_lap_so_paper`** (hình đó có ba ô, ô 3 là phần độ bền) — cột ghép, bốn nhóm **ImageNetV2 · ImageNet-R · ImageNet-Sketch · ImageNet-A**, mỗi nhóm cột cam CLIP và cột xám ResNet-101 có giám sát, thêm vạch đứt đen = số bài báo. **Hình không có nhóm ImageNet**, nên cặp cột đầu là ImageNetV2 **70,9 so với 64,3 — không bằng nhau**; chỗ 76,2 = 76,2 chỉ có trong bảng trên slide. Bốn nhóm doãng rộng dần từ trái sang phải.
 
-> **Lời nói (~36 giây):** "Mệnh đề mạnh nhất của bài báo là độ bền khi ảnh đổi kiểu, và nó tái lập sạch. Trên ImageNet hai bên bằng nhau, cùng bảy mươi sáu phẩy hai — dòng đầu của bảng. Nhưng nhìn hình, sang tranh vẽ, tranh phác thảo và ảnh khó thì ResNet-101 rơi xuống ba mươi bảy, hai mươi lăm, và hai phẩy bảy, còn CLIP vẫn tám mươi chín, sáu mươi mốt, bảy mươi bảy. Nhóm không chạy được linear probe ImageNet vì thiếu dung lượng, nhưng kiểm được phần cốt lõi bằng mốc ResNet-50 trên sáu tập. Hai mươi hai trên hai mươi lăm ô khớp. Ô không khớp và phần kiểm thuật toán là của Toại."
+> **Lời nói (~36 giây):** "Mệnh đề mạnh nhất của bài báo là độ bền khi ảnh đổi kiểu, và nó tái lập sạch. Trên ImageNet hai bên bằng nhau, cùng bảy mươi sáu phẩy hai — dòng đầu của bảng. Nhưng nhìn hình, sang tranh vẽ, tranh phác thảo và ảnh khó thì ResNet-101 rơi xuống ba mươi bảy, hai mươi lăm, và hai phẩy bảy, còn CLIP vẫn tám mươi chín, sáu mươi mốt, bảy mươi bảy. Nhóm không chạy được linear probe ImageNet vì thiếu dung lượng, nhưng kiểm được phần cốt lõi bằng mốc ResNet-50 trên sáu tập. Năm mươi chín trên sáu mươi chín ô khớp. Ô không khớp và phần kiểm thuật toán là của Toại."
 
 ---
 
@@ -432,7 +433,7 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 >
 > ### Đóng góp  *(cột trái)*
 >
-> - **CH1 — Trọng số công bố cho đúng số bài báo:** 22/25 ô so sánh lệch **≤ 1 điểm**. Ô MNIST lệch thì dấu vết chỉ về **phía bài báo** (OpenCLIP đo độc lập cũng 79,2).
+> - **CH1 — Trọng số công bố cho đúng số bài báo:** 59/69 ô so sánh ngoài MNIST lệch **≤ 1 điểm**, trên cả 9 mô hình. Ô MNIST lệch thì dấu vết chỉ về **phía bài báo** (OpenCLIP đo độc lập cũng 79,2).
 > - **CH2 — Thiếu 400 triệu cặp thì chỗ giản lược nào cũng làm tụt điểm.** Thiết kế **2×2** *(không có trong cả hai bài báo)* chỉ ra chỗ tụt nặng là **công thức**, không phải kiến trúc: đổi công thức **−10,3**, đổi kiến trúc chỉ **−1,5**.
 > - **CH3 — Hệ ba loss được cả hai bên:** zero-shot X-quang **40,3 → 84,3** (ConVIRT 78,9), ảnh thường vẫn **84,4** so với 84,9. **Một** mô hình, không thêm lớp nào.
 >
@@ -451,7 +452,7 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 
 **Biểu đồ:** **không có — slide kết luận để chữ**, đúng như slide kết luận của bản ConVIRT. Hình tổng `fig32_he_chon_so_clip_goc` (ba ô, đủ 10 thước đo) để ở **slide dự phòng D14**, mở khi bị hỏi số đầy đủ.
 
-> **Lời nói (~51 giây):** "Kết luận, theo ba câu hỏi. Câu một: trọng số công bố cho đúng số bài báo ở hai mươi hai trên hai mươi lăm ô; riêng ô MNIST thì dấu vết chỉ về phía bài báo chứ không phải phía nhóm. Câu hai: mất bốn trăm triệu cặp thì chỗ giản lược nào cũng làm tụt điểm, và thiết kế hai nhân hai — thí nghiệm không có trong cả hai bài báo — cho thấy tụt nặng là ở công thức: đổi công thức mất mười phẩy ba điểm, đổi kiến trúc chỉ mất một phẩy năm. Câu ba: hệ ba loss đưa zero-shot X-quang từ bốn mươi phẩy ba lên tám mươi tư phẩy ba, vượt ConVIRT, mà ảnh thường vẫn tám mươi tư phẩy bốn. Hạn chế lớn nhất: không huấn luyện lại CLIP, và không có MIMIC-CXR nên mọi so sánh với ConVIRT đều trên cùng tập IU. Và một điều nhóm muốn để lại: ba trong bốn lỗi tìm được đều không ném ra lỗi nào — tái lập chủ yếu là đi kiểm chính mình. Xin mời xem demo."
+> **Lời nói (~51 giây):** "Kết luận, theo ba câu hỏi. Câu một: trọng số công bố cho đúng số bài báo ở năm mươi chín trên sáu mươi chín ô, trên cả chín mô hình; riêng ô MNIST thì dấu vết chỉ về phía bài báo chứ không phải phía nhóm. Câu hai: mất bốn trăm triệu cặp thì chỗ giản lược nào cũng làm tụt điểm, và thiết kế hai nhân hai — thí nghiệm không có trong cả hai bài báo — cho thấy tụt nặng là ở công thức: đổi công thức mất mười phẩy ba điểm, đổi kiến trúc chỉ mất một phẩy năm. Câu ba: hệ ba loss đưa zero-shot X-quang từ bốn mươi phẩy ba lên tám mươi tư phẩy ba, vượt ConVIRT, mà ảnh thường vẫn tám mươi tư phẩy bốn. Hạn chế lớn nhất: không huấn luyện lại CLIP, và không có MIMIC-CXR nên mọi so sánh với ConVIRT đều trên cùng tập IU. Và một điều nhóm muốn để lại: ba trong bốn lỗi tìm được đều không ném ra lỗi nào — tái lập chủ yếu là đi kiểm chính mình. Xin mời xem demo."
 
 ---
 
