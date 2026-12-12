@@ -487,7 +487,7 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 
 # Slide dự phòng (đặt sau slide 15, không trình bày)
 
-**Cách dùng bảng này:** cột *Bỏ vào slide* là thứ phải chép sẵn vào PowerPoint, cột *Hình* là ảnh phải chèn. Nguồn số đều ở `BaoCao_IMRaD_CLIP.md`; mọi hình đều **đã vẽ sẵn** trong `figures/`, không phải vẽ thêm. Tám slide có hình: D4, D6, D8, D11, D14, D15, D16, D17; còn lại là bảng hoặc chữ.
+**Cách dùng bảng này:** cột *Bỏ vào slide* là thứ phải chép sẵn vào PowerPoint, cột *Hình* là ảnh phải chèn. Nguồn số đều ở `BaoCao_IMRaD_CLIP.md`; mọi hình đều **đã vẽ sẵn** trong `figures/`, không phải vẽ thêm. Tám slide có hình: D4, D6, D8, D11, D14, D15, D16, D17; còn lại là bảng hoặc chữ. **18 slide dự phòng.**
 
 | # | Bỏ vào slide | Hình | Mở khi bị hỏi |
 |---|---|---|---|
@@ -508,6 +508,7 @@ $$s_{ij} = \frac{\mathbf{v}_i^\top \mathbf{u}_j}{\lVert\mathbf{v}_i\rVert\,\lVer
 | **D15** | **Chín mô hình của mức 1 là gì:** 4 ViT (B/32 · B/16 · L/14 · L/14@336px) + 5 ResNet. Nói thẳng phạm vi: **5 ResNet chỉ chạy 6 tập**, linear probe đầy đủ chỉ có ở B/32, và MNIST thấp hơn bài báo ở **cả 9/9 mô hình** ở cấu hình mặc định. Chênh **chỉ tăng theo cỡ trong nhóm ViT**; với ResNet thì ngược — RN50x64 to nhất mà lệch nhỏ nhất (−5,0), RN50x4 lệch lớn nhất (−26,2) | **`fig12_co_mo_hinh`** — chuỗi **4 ViT**, mỗi tập một ô, nét cam = nhóm, vòng đen = bài báo. *Hình này không vẽ 5 ResNet, đừng nói nó là "9 mô hình"* | "chín mô hình là những mô hình nào" · "cỡ mô hình ảnh hưởng ra sao" |
 | **D16** | Bảng **A.2** — chặng tăng nhờ cách viết câu nhắc trên **mọi** tập, không riêng ImageNet (slide 5 chỉ đưa 58,97 → 62,04 → 63,32 của ImageNet; ImageNetV2 là 51,79 → 54,76 → 55,96) | **`fig6_imagenet_prompt`** — ba kiểu prompt so với mốc 63,2 | "cách viết câu nhắc ảnh hưởng mọi tập hay chỉ ImageNet" |
 | **D17** | **CLIP không xử lý được phủ định:** câu "không có X" nằm gần câu "có X" hơn là gần câu bình thường — hạn chế của zero-shot trong y tế mà nhóm tự phát hiện | **`fig9_phu_dinh`** — *(vẽ cho bản ConVIRT, dùng lại được)* | "zero-shot X-quang có thật sự hiểu không" · "có dám dùng lâm sàng không" |
+| **D18** | **Mười bảy mô hình mức 3 là những mô hình nào** — nội dung đầy đủ ở ngay dưới bảng này. Nói thẳng: chỉ **10 trong 17** là về chuyện giản lược, 6 cái còn lại là seed và siêu tham số | — *(bảng)* | "mười bảy mô hình là những cái nào" · "huấn luyện hết bao lâu" |
 
 ---
 
@@ -595,6 +596,50 @@ Mở khi bị hỏi về loss thứ hai của hệ cải tiến.
 > cất thì ảnh thường sụp từ tám mươi tư phẩy chín xuống hai mươi tư, giữ thì được tám mươi mốt
 > phẩy bảy, tức chín mươi sáu phần trăm. Hệ số một trăm không phải chọn bừa: quy tắc đặt trước là lấy mức phạt mạnh nhất mà loss
 > kiểm định không kém bản tinh chỉnh thường quá một phần trăm, và một trăm kém không phẩy bảy."
+
+---
+
+## Nội dung slide D18 — Mười bảy mô hình mức 3
+
+Mở khi bị hỏi “17 mô hình là những cái nào”. Mỗi dòng là **một lần tiền huấn luyện riêng** trên cùng 3.426 cặp IU X-ray,
+cùng batch 32, cùng 30 epoch, cùng cách chấm — khác nhau đúng phần ghi ở cột *Khác gì*.
+Cột cuối là **RSNA linear probe 1% nhãn (AUC)**, trung bình ± độ lệch chuẩn qua 5 seed probe; **50 là đoán ngẫu nhiên**.
+
+**Chữ trên slide:**
+
+> ### 17 mô hình, nhưng chỉ 10 cái trả lời câu hỏi về giản lược
+>
+> | # | Tên trong mã | Khác gì so với ConVIRT mặc định | RSNA 1% |
+> |---|---|---|---|
+> | 1 | `convirt_iu` | — *(mốc)* | 82,4 ± 0,1 |
+> | 2 | `seed1` | seed 1 | 82,3 ± 0,2 |
+> | 3 | `seed2` | seed 2 | 81,7 ± 0,1 |
+> | 4 | `tau0.01` | τ cố định 0,01 | 83,0 ± 0,3 |
+> | 5 | `tau1` | τ cố định 1 | 80,6 ± 0,4 |
+> | 6 | `bs16` | batch 16 | 81,5 ± 0,4 |
+> | 7 | `bs128` | batch 128 | 83,3 ± 0,2 |
+> | **8** | `linear_proj` | **① chiếu tuyến tính** | 82,7 ± 0,7 |
+> | **9** | `learn_tau` | **② τ học được** | 81,7 ± 0,3 |
+> | **10** | `lam0.5` | **③ λ = 0,5** | 82,1 ± 0,3 |
+> | **11** | `clip_aug` | **④ chỉ cắt vuông + cả báo cáo** | 82,8 ± 0,3 |
+> | **12** | `clip_style` | gộp ①②③④, **giữ** khởi tạo sẵn | 71,2 ± **16,2** |
+> | **13** | `clip_scratch` | gộp ①②③④ + **từ đầu** | 61,1 ± 5,5 |
+> | **14** | `convirt_scratch` | công thức ConVIRT, kiến trúc ConVIRT, từ đầu | 61,7 ± 7,2 |
+> | **15** | `clip_arch_convirt` | công thức ConVIRT, **kiến trúc CLIP**, từ đầu | 60,2 ± **13,2** |
+> | **16** | `clip_arch` | công thức CLIP, kiến trúc CLIP, từ đầu | 49,9 ± 3,9 |
+> | **17** | `clip_arch_init` | như 16, **nạp trọng số OpenAI** | 46,7 ± **15,5** |
+>
+> **1–7 là nền: dao động seed và siêu tham số — chưa đổi gì kiểu CLIP**
+> **8–11 là bốn công tắc · 12–13 là gộp · 14–17 là thiết kế 2×2 và ô đối chứng**
+
+**Biểu đồ:** không có — đây là slide bảng, mở ra để trả lời. Số đọc thẳng từ `convirt_repro/results/iu_exp_rsna1.jsonl`.
+
+**Lưu ý khi trả lời:**
+
+- **Dòng 1–7 không phải phần CH2.** Chúng thuộc phần tái lập Table 3–4 của ConVIRT, nhóm giữ lại vì chúng cho biết **bao nhiêu điểm là nhiễu**: đổi seed đã làm điểm đổi 0,7 điểm, đổi batch làm đổi 1,8 điểm. Bất kỳ chênh lệch nào nhỏ hơn chừng ấy thì đừng kết luận gì.
+- **Dòng 12–17 có độ lệch chuẩn rất lớn** (13,2 · 15,5 · 16,2). Đây là dấu hiệu mô hình đã sụp chứ không phải probe kém — xem Phụ lục C.3: loss kiểm định của chúng đứng nguyên ở 3,438, đúng mức $\log 32$.
+- **± ở đây là 5 seed của riêng bước probe**, không phải 5 lần huấn luyện. Mỗi dòng chỉ có **một** checkpoint.
+- Huấn luyện chia đôi máy: dòng 2–8 chạy máy Toại, dòng 9–13 chạy máy Nha, đánh giá dồn về một máy.
 
 ---
 
